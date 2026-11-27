@@ -1,7 +1,7 @@
 {
   "name": "ToolShoppy",
   "short_name": "ToolShoppy",
-  "description": "Your one-stop shop for every free tool",
+  "description": "Free PDF, photo and print shop counter tools. Files stay on your device.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F8FAFC",
@@ -30,6 +30,55 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    }
+  ],
+  "id": "/",
+  "scope": "/",
+  "lang": "en",
+  "categories": [
+    "utilities",
+    "productivity"
+  ],
+  "shortcuts": [
+    {
+      "name": "Scan to PDF",
+      "url": "/tools/pdf/scan-to-pdf/",
+      "icons": [
+        {
+          "src": "/assets/img/icon-192.png?v=2",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "ID card on A4",
+      "url": "/tools/pdf/id-card-print/",
+      "icons": [
+        {
+          "src": "/assets/img/icon-192.png?v=2",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Verify PDF signature",
+      "url": "/tools/pdf/verify-signature/",
+      "icons": [
+        {
+          "src": "/assets/img/icon-192.png?v=2",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Print shop",
+      "url": "/print-shop/",
+      "icons": [
+        {
+          "src": "/assets/img/icon-192.png?v=2",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

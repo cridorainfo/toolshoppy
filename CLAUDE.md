@@ -171,3 +171,10 @@ Remaining PDF suite (split, image-to-pdf, pdf-to-image)
 - Self-hosted Tabler Icons (MIT) sprite at `/assets/icons/sprite.svg`
 - Usage: `<svg class="icon-svg" aria-hidden="true"><use href="/assets/icons/sprite.svg#lock"></use></svg>`
 - Do not use emoji icons on new pages.
+
+## Counter tools and print shop page
+- Edit `scripts/counter-tools/specs.mjs` (copy) or `assets/js/counter/*` (behaviour), then run `npm run build:counter` and `npm run test:counter`.
+- Do not run `npm run build:tools` without checking its diff: its older page shell undoes later design changes on live pages.
+- `/tools/pdf/verify-signature/` must stay free of ads, analytics and cross-origin requests (see its CSP).
+- `assets/libs/pkijs.bundle.mjs` is pkijs 4.0.1 + asn1js 4.1.0 bundled with esbuild; roots are in `assets/js/sigverify/cca-roots.mjs`.
+- ToolShoppy Print (the Windows app) is a separate project; its installer is a GitHub release asset named `ToolShoppy-Print.zip`.

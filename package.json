@@ -15,6 +15,8 @@
     "check:seo": "node scripts/prerender-home.mjs --check && node scripts/audit-seo.mjs && node --test scripts/seo-routing.test.mjs scripts/live-api.test.mjs",
     "enrich:seo": "node scripts/enrich-tool-seo.mjs",
     "seo:landing": "node scripts/improve-tool-seo-landing.mjs && node scripts/regenerate-sitemap.mjs",
+    "build:counter": "node scripts/build-counter-tools.mjs",
+    "test:counter": "node --test scripts/counter-lib.test.mjs scripts/sigverify.test.mjs",
     "build:tools": "node scripts/build-new-tools.mjs && node scripts/build-compress-size-pages.mjs && node scripts/improve-tool-seo-landing.mjs --hubs-only && node scripts/prerender-home.mjs && node scripts/apply-page-policy.mjs && node scripts/regenerate-sitemap.mjs",
     "audit:adsense": "node scripts/audit-adsense.mjs",
     "test:ads": "node --test scripts/ads.test.mjs",

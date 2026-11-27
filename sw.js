@@ -6,7 +6,7 @@
 // calls always go to the network first.
 'use strict';
 
-var CACHE_NAME = 'toolshoppy-shell-v12';
+var CACHE_NAME = 'toolshoppy-shell-v13';
 var SHELL_URLS = [
   '/',
   '/manifest.json',
@@ -44,7 +44,7 @@ self.addEventListener('activate', function (event) {
 });
 
 function isStaticAsset(url) {
-  return /\.(css|js|svg|png|jpg|jpeg|webp|ico|woff2?)$/i.test(url.pathname);
+  return /\.(css|js|mjs|svg|png|jpg|jpeg|webp|ico|woff2?)$/i.test(url.pathname);
 }
 
 self.addEventListener('fetch', function (event) {

@@ -12,6 +12,21 @@
 - This is not a secure document-redaction or sanitization tool. Shapes and highlights do not remove underlying content.
 - This service does not claim feature parity with commercial desktop PDF editors or that every competing editor charges for downloads.
 
+## Print shops, cyber cafes and Akshaya centres
+
+- [ToolShoppy Print](https://toolshoppy.com/print-shop/): Free Windows (10/11, 64-bit) software. Customers on the shop Wi-Fi scan a QR code, upload files and pay by UPI; the owner approves and prints. Detects printers, per-printer paper/tray/both-sides settings, flatbed/feeder scanning. No paid plans or account. It does not confirm payments automatically, and customers on mobile data cannot reach it without the shop's own tunnel. The setup guide is on the same page.
+
+## Counter tools (all run in the browser; files are not uploaded)
+
+- [Verify PDF Signature](https://toolshoppy.com/tools/pdf/verify-signature/): Checks integrity, the signature and the certificate chain to CCA India root certificates. Does not check revocation and is not a legal certification. No ads or analytics on that page.
+- [Scan to PDF](https://toolshoppy.com/tools/pdf/scan-to-pdf/): Phone photos to a straightened multi-page PDF, corners set by hand.
+- [ID Card on A4](https://toolshoppy.com/tools/pdf/id-card-print/): Front and back at 85.6 x 54 mm on one page.
+- [Passport Photo Sheet](https://toolshoppy.com/tools/image/passport-photo-sheet/): Copies of one portrait on 4x6 inch or A4 at 300 DPI.
+- [Signature Cleaner](https://toolshoppy.com/tools/image/signature-cleaner/): Ink on white or transparent background.
+- [Pages per Sheet](https://toolshoppy.com/tools/pdf/pages-per-sheet/): 2, 4, 6, 9 or 16 pages per A4 side.
+- [Bill Maker](https://toolshoppy.com/tools/finance/bill-maker/): Shop bill with a UPI QR code. Not a GST tax invoice.
+- [Resume Maker](https://toolshoppy.com/tools/misc/resume-maker/): Resume printed or saved as PDF.
+
 ## Browse
 
 - [Akshaya Work Desk — English](https://toolshoppy.com/akshaya/): Photo and PDF preparation workflows and a submission checklist for centre staff and customers. Independent of Akshaya and government agencies.
