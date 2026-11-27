@@ -8,8 +8,23 @@ const json = (o) => JSON.stringify(o, null, 2);
 const svg = (id, size = 24, cls = 'icon-svg') => `<svg class="${cls}" width="${size}" height="${size}" aria-hidden="true"><use href="/assets/icons/sprite.svg#${id}"></use></svg>`;
 const AD = (cls) => `<div class="ad-slot ${cls}"><span class="ad-label">Ad</span></div>`;
 
-// Blocks every cross-origin request, so a "private" page cannot send a document anywhere else.
-const PRIVATE_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'";
+// Only files under /assets/ may load or send on a "private" page. Plain 'self' is not enough:
+// the hosting edge can serve trackers from our own domain. localhost is for local development.
+const own = (path) => `https://toolshoppy.com${path} http://localhost:*${path}`;
+const ASSETS = own('/assets/');
+const PRIVATE_CSP = [
+  `default-src ${ASSETS}`,
+  `script-src ${ASSETS} 'unsafe-inline'`,
+  `style-src ${ASSETS} 'unsafe-inline'`,
+  `img-src ${ASSETS} ${own('/favicon.ico')} data: blob:`,
+  `connect-src ${ASSETS}`,
+  `manifest-src ${own('/manifest.json')}`,
+  `worker-src ${own('/sw.js')}`,
+  "frame-src 'none'",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'self'",
+].join('; ');
 
 export function head({ title, description, keywords, path, schemas, isPrivate, adFree, extraCss = [] }) {
   const url = ORIGIN + path;
