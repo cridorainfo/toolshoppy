@@ -3,6 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { createSiteServer } from '../server.mjs';
 
 const html = fs.readFileSync(new URL('../tools/pdf/verify-signature/index.html', import.meta.url), 'utf8');
 const csp = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1] || '';
@@ -39,5 +40,28 @@ test('everything the page needs is still allowed', () => {
     assert.ok(allows('img-src', `${origin}/favicon.ico?v=2`));
     assert.ok(allows('manifest-src', `${origin}/manifest.json`));
     assert.ok(allows('worker-src', `${origin}/sw.js`));
+  }
+});
+
+// The edge inserts its tags above the <meta> policy, which therefore cannot govern them.
+// Only a response header covers the whole document.
+test('the server sends the same policy as a header, on that page only', async () => {
+  const server = createSiteServer();
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  try {
+    const base = `http://127.0.0.1:${server.address().port}`;
+    for (const method of ['GET', 'HEAD']) {
+      const res = await fetch(`${base}/tools/pdf/verify-signature/`, { method });
+      assert.equal(res.status, 200);
+      assert.equal(res.headers.get('content-security-policy'), csp, method);
+      await res.text();
+    }
+    for (const route of ['/', '/tools/pdf/scan-to-pdf/', '/tools/pdf/']) {
+      const res = await fetch(base + route);
+      assert.equal(res.headers.get('content-security-policy'), null, route);
+      await res.text();
+    }
+  } finally {
+    server.close();
   }
 });

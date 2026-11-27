@@ -18,6 +18,7 @@ export function createSiteServer({ root = ROOT } = {}) {
   const canonicalPaths = new Map();
   const files = new Map();
   const snapshotTemplates = new Map();
+  const policies = new Map();
   const notFoundPage = fs.readFileSync(path.join(root, '404.html'));
   const adsTxt = fs.readFileSync(path.join(root, 'ads.txt'));
   const publicRootFiles = new Set(['/ads.txt', '/robots.txt', '/sitemap.xml', '/manifest.json', '/sw.js', '/favicon.ico', '/llms.txt', '/404.html']);
@@ -31,6 +32,10 @@ export function createSiteServer({ root = ROOT } = {}) {
     // Resolve aliases against their own file, even if a future page is canonicalized elsewhere.
     for (const variant of new Set([ownPath, ownPath.replace(/\/$/, '') || '/', '/' + file, '/' + file.replace(/\.html$/, '')])) canonicalPaths.set(variant, target);
     if (target === ownPath) files.set(target, '/' + file);
+    // A page with its own content policy also gets it as a header: the CDN can inject tags
+    // above the <meta> element, and only a header governs those too.
+    const policy = html.match(/<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]+)"/i)?.[1];
+    if (policy && target === ownPath) policies.set(target, policy);
   }
   function walk(dir) {
     for (const entry of fs.readdirSync(path.join(root, dir), { withFileTypes: true })) {
@@ -109,6 +114,7 @@ export function createSiteServer({ root = ROOT } = {}) {
         res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' });
         res.end(req.method === 'HEAD' ? undefined : notFoundPage); return;
       }
+      if (policies.has(pathname)) res.setHeader('Content-Security-Policy', policies.get(pathname));
       if (files.has(pathname)) req.url = files.get(pathname) + url.search;
       await compress(req, res);
       await serve(req, res, { ...config, public: root, cleanUrls: false, redirects: [], directoryListing: false });
