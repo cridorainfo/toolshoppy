@@ -3,14 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
   <title>ToolShoppy Print</title>
   <link rel="manifest" href="/admin.webmanifest">
   <meta name="theme-color" content="#DC2626">
   <link rel="icon" href="/icon-192.png" type="image/png">
+  <script src="/theme.js"></script>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+  <header class="site-header"><div>
+    <a class="brand" href="/admin"><span class="logo"><img class="logo-mark" src="/logo.webp" alt="" width="32" height="32">Tool<span>Shoppy</span></span><span class="brand-tag">Print</span></a>
+    <button type="button" class="theme-toggle" aria-label="Toggle dark mode"><svg class="icon-svg sun" aria-hidden="true"><use href="/icons.svg#sun"></use></svg><svg class="icon-svg moon" aria-hidden="true"><use href="/icons.svg#moon"></use></svg></button>
+  </div></header>
   <main id="app" class="wrap wide"><p class="muted">Loading…</p></main>
   <div id="toast" class="toast hidden" role="status"></div>
   <script src="/admin.js"></script>

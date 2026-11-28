@@ -6,6 +6,7 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const rs = (n) => '₹' + (Number.isInteger(n) ? String(n) : n.toFixed(2));
   const hhmm = (t) => new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const icon = (id) => `<svg class="icon-svg" aria-hidden="true"><use href="/icons.svg#${id}"></use></svg>`;
 
   const S = { session: null, tab: 'orders', orders: [], stats: null, settings: null, printers: null, scanners: null, scan: null, scanChoice: { device: '', source: 'flatbed', color: 'color', printColor: false, copies: 1 }, scanBusy: '', installPrompt: null, showDone: false, loginError: '', lastPending: -1 };
   let pollTimer = null;
@@ -49,6 +50,7 @@
     const setup = S.session.needsSetup;
     $app.innerHTML = `
       <form class="card stack login" id="login" autocomplete="on">
+        <span class="icon-tile icon-tile--lg">${icon('shield-lock')}</span>
         <h1>${setup ? 'Set your admin password' : 'Shop login'}</h1>
         ${setup && !S.session.canSetup ? '<div class="notice warn">First-time setup can only be done on the shop laptop itself. Open <b>http://localhost:3000/admin</b> there.</div>' : ''}
         ${setup && S.session.canSetup ? '<p class="muted">Choose a password (8+ characters). You will use it to open this dashboard.</p>' : ''}
@@ -116,9 +118,9 @@
         ${list.length ? list.map(orderCard).join('') : `<p class="muted small">${empty}</p>`}</section>`;
     return `
       <div class="stats" style="margin-bottom:16px">
-        <div class="card stat"><span class="muted small">Needs approval</span><b>${st.pending}</b></div>
-        <div class="card stat"><span class="muted small">Printed today</span><b>${st.todayOrders}</b></div>
-        <div class="card stat"><span class="muted small">Today's total</span><b>${rs(st.todayRevenue)}</b></div>
+        <div class="card stat"><span class="icon-tile">${icon('clock')}</span><div><span class="muted small">Needs approval</span><b>${st.pending}</b></div></div>
+        <div class="card stat"><span class="icon-tile">${icon('circle-check')}</span><div><span class="muted small">Printed today</span><b>${st.todayOrders}</b></div></div>
+        <div class="card stat"><span class="icon-tile">${icon('cash')}</span><div><span class="muted small">Today's total</span><b>${rs(st.todayRevenue)}</b></div></div>
       </div>
       <div class="cols">
         ${col('Needs approval', need, 'Nothing waiting. New paid orders appear here with a beep.')}
@@ -259,7 +261,7 @@
           <label class="field">Staff PIN ${d.hasStaffPin ? '<span class="pill good">set</span>' : '<span class="pill grey">not set</span>'}
             <input type="password" id="staffPin" placeholder="${d.hasStaffPin ? 'Enter a new PIN to replace it' : 'At least 4 characters'}" autocomplete="new-password"></label>
           <div class="row wrap-row"><button id="save-pin">Save staff PIN</button>${d.hasStaffPin ? '<button id="clear-pin" class="danger">Remove staff PIN</button>' : ''}</div>
-          <hr style="border:0;border-top:1px solid var(--line);width:100%">
+          <hr>
           <label class="field">Current admin password<input type="password" id="pwCur" autocomplete="current-password"></label>
           <label class="field">New admin password<input type="password" id="pwNew" autocomplete="new-password"></label>
           <button id="save-pw">Change admin password</button>
@@ -320,21 +322,21 @@
 
   // ---------- counter tools ----------
   const TOOLS = [
-    ['Verify a PDF signature', 'pdf/verify-signature', 'Check e-Aadhaar and certificates'],
-    ['ID card on A4', 'pdf/id-card-print', 'Front and back on one page'],
-    ['Scan with a phone camera', 'pdf/scan-to-pdf', 'Photos to a clean PDF'],
-    ['Passport photo sheet', 'image/passport-photo-sheet', 'Many photos on one print'],
-    ['Clean a signature', 'image/signature-cleaner', 'For online forms'],
-    ['Pages per sheet', 'pdf/pages-per-sheet', 'Save paper'],
-    ['Bill maker', 'finance/bill-maker', 'Bill with UPI QR'],
-    ['Resume maker', 'misc/resume-maker', 'Resume to PDF'],
-    ['Compress PDF', 'pdf/compress', 'For upload limits'],
-    ['Resize form photo', 'image/govt-photo', 'PSC, UPSC, PAN'],
+    ['Verify a PDF signature', 'pdf/verify-signature', 'Check e-Aadhaar and certificates', 'shield-lock'],
+    ['ID card on A4', 'pdf/id-card-print', 'Front and back on one page', 'id'],
+    ['Scan with a phone camera', 'pdf/scan-to-pdf', 'Photos to a clean PDF', 'scan'],
+    ['Passport photo sheet', 'image/passport-photo-sheet', 'Many photos on one print', 'photo'],
+    ['Clean a signature', 'image/signature-cleaner', 'For online forms', 'signature'],
+    ['Pages per sheet', 'pdf/pages-per-sheet', 'Save paper', 'stack-2'],
+    ['Bill maker', 'finance/bill-maker', 'Bill with UPI QR', 'receipt'],
+    ['Resume maker', 'misc/resume-maker', 'Resume to PDF', 'file-text'],
+    ['Compress PDF', 'pdf/compress', 'For upload limits', 'file-zip'],
+    ['Resize form photo', 'image/govt-photo', 'PSC, UPSC, PAN', 'ruler-2'],
   ];
   function viewTools() {
     return `
       <p class="muted">Free tools on ToolShoppy. They open in your browser and need internet. Files stay on this computer.</p>
-      <div class="cols">${TOOLS.map(([title, path, desc]) => `<a class="card stack tool-link" href="https://toolshoppy.com/tools/${path}/" target="_blank" rel="noopener"><b>${esc(title)}</b><span class="muted small">${esc(desc)}</span></a>`).join('')}</div>`;
+      <div class="tool-grid">${TOOLS.map(([title, path, desc, id]) => `<a class="card tool-card" href="https://toolshoppy.com/tools/${path}/" target="_blank" rel="noopener"><span class="icon-tile">${icon(id)}</span><b>${esc(title)}</b><span class="muted small">${esc(desc)}</span></a>`).join('')}</div>`;
   }
 
   // What is still needed before customers can use the shop.
@@ -356,8 +358,8 @@
     const admin = S.session.role === 'admin';
     const pending = S.stats ? S.stats.pending : 0;
     document.title = (pending ? `(${pending}) ` : '') + 'ToolShoppy Print';
-    const tabs = [['orders', 'Orders' + (pending ? ` (${pending})` : '')], ['scan', 'Scan'], ['qr', 'QR code'], ['tools', 'Counter tools']];
-    if (admin) tabs.push(['settings', 'Settings']);
+    const tabs = [['orders', 'Orders' + (pending ? ` (${pending})` : ''), 'clipboard'], ['scan', 'Scan', 'scan'], ['qr', 'QR code', 'qrcode'], ['tools', 'Counter tools', 'tool']];
+    if (admin) tabs.push(['settings', 'Settings', 'settings']);
     let body = '';
     if (S.tab === 'orders') body = viewOrders();
     else if (S.tab === 'scan') body = viewScan();
@@ -365,10 +367,10 @@
     else if (S.tab === 'tools') body = viewTools();
     else if (S.tab === 'settings' && admin) body = viewSettings();
     $app.innerHTML = `
-      <div class="row between wrap-row"><h1>ToolShoppy Print</h1>
+      <div class="row between wrap-row"><h1>Shop dashboard</h1>
         <div class="row">${S.installPrompt ? '<button id="install-app">Install app</button>' : ''}<span class="pill grey">${admin ? 'Admin' : 'Staff'}</span><button id="logout">Log out</button></div></div>
       ${admin && S.tab !== 'settings' ? checklist() : ''}
-      <div class="tabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${S.tab === k}">${l}</button>`).join('')}</div>
+      <div class="tabs" role="tablist">${tabs.map(([k, l, id]) => `<button role="tab" data-tab="${k}" aria-selected="${S.tab === k}">${icon(id)}${l}</button>`).join('')}</div>
       ${body}`;
   }
 

@@ -5,6 +5,7 @@
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const rs = (n) => '₹' + (Number.isInteger(n) ? String(n) : n.toFixed(2));
+  const icon = (id) => `<svg class="icon-svg" aria-hidden="true"><use href="/icons.svg#${id}"></use></svg>`;
 
   const state = { config: null, order: null, busy: '', notice: null, errors: [], name: '' };
   let pollTimer = null;
@@ -36,7 +37,7 @@
   function ratesCard() {
     const p = state.config.prices;
     const duplex = state.config.duplex;
-    const row = (label, x, both) => `<div class="row between"><b>${label}</b><span class="muted small">One side <b>${rs(x.single)}</b>${both ? ` · Both sides <b>${rs(x.double)}</b>` : ''}</span></div>`;
+    const row = (label, x, both) => `<div class="row between rate"><b>${label}</b><span class="muted small">One side <b>${rs(x.single)}</b>${both ? ` · Both sides <b>${rs(x.double)}</b>` : ''}</span></div>`;
     return `<section class="card stack" style="gap:6px" aria-label="Rates per page"><span class="muted small">Rates, per page</span>${row('Black &amp; white', p.bw, duplex.bw)}${state.config.colorEnabled ? row('Colour', p.color, duplex.color) : ''}</section>`;
   }
 
@@ -48,7 +49,7 @@
           <div class="file-name">${esc(f.name)}</div>
           <span class="pill grey">${f.pages} page${f.pages === 1 ? '' : 's'}</span>
         </div>
-        <button class="x" data-act="remove" aria-label="Remove ${esc(f.name)}">✕</button>
+        <button class="x" data-act="remove" aria-label="Remove ${esc(f.name)}">${icon('x')}</button>
       </div>
       <div class="opts">
         ${state.config.colorEnabled || f.color ? `<div class="seg" role="group" aria-label="Colour">
@@ -66,7 +67,7 @@
         </div>
       </div>
       <div class="cost">
-        <span class="muted small">${f.pages} pages × ${f.copies} × ${rs(f.rate)}${f.duplex ? ` · ${f.sheets} sheet${f.sheets === 1 ? '' : 's'}` : ''}</span>
+        <span class="muted small">${f.pages} page${f.pages === 1 ? '' : 's'} × ${f.copies} × ${rs(f.rate)}${f.duplex ? ` · ${f.sheets} sheet${f.sheets === 1 ? '' : 's'}` : ''}</span>
         <b>${rs(f.cost)}</b>
       </div>
     </article>`;
@@ -86,15 +87,17 @@
     const kinds = c.docsSupported ? 'PDF, Word, PowerPoint, Excel or photos' : 'PDF or photos (JPG/PNG)';
     const total = o ? o.total : 0;
     $app.innerHTML = `
-      <header class="top"><h1>${esc(c.shopName)}</h1><p class="muted">Add your files, choose how to print, pay with UPI.</p></header>
+      <header class="hero"><h1>${esc(c.shopName)}</h1><p>Add your files, choose how to print, pay with UPI.</p></header>
       <div class="stack">
         ${c.paymentsReady ? '' : '<div class="notice warn">Online payment is not set up yet. Please ask the shop.</div>'}
         ${ratesCard()}
         <label class="drop" id="drop">
           <input type="file" id="file" multiple accept="${accept}">
-          <b>${state.busy === 'upload' ? '<span class="spinner"></span> Reading your files…' : '＋ Tap to add files'}</b>
+          <span class="icon-tile icon-tile--lg">${icon('upload')}</span>
+          <span class="dz-cta">${state.busy === 'upload' ? '<span class="spinner"></span> Reading your files…' : `${icon('plus')} Tap to add files`}</span>
           <span class="muted small">${kinds} · up to ${c.maxFileMB} MB each</span>
         </label>
+        <div class="trust-badge">${icon('lock')} Your files stay on this shop's computer and are deleted automatically</div>
         ${noticeHtml()}
         ${files.map(fileCard).join('')}
         ${files.length ? `<label class="field">Your name <span class="hint">optional, helps us find your prints</span><input type="text" id="name" maxlength="40" autocomplete="given-name" value="${esc(state.name)}"></label>` : ''}
@@ -109,7 +112,7 @@
     const o = state.order;
     const u = o.upi;
     $app.innerHTML = `
-      <header class="top"><h1>Pay ${rs(o.total)}</h1><p class="muted">Order <b>${esc(o.code)}</b>${o.customerName ? ' · ' + esc(o.customerName) : ''}</p></header>
+      <header class="hero"><h1>Pay ${rs(o.total)}</h1><p>Order <b>${esc(o.code)}</b>${o.customerName ? ' · ' + esc(o.customerName) : ''}</p></header>
       <div class="stack">
         ${noticeHtml()}
         <section class="card stack center">
@@ -176,9 +179,10 @@
     }
     const active = ['paid_claimed', 'printing'].includes(s);
     $app.innerHTML = `
-      <header class="top"><h1>${esc(state.config.shopName)}</h1></header>
+      <header class="hero"><h1>${esc(state.config.shopName)}</h1></header>
       <div class="stack">
         <section class="card stack center">
+          <span class="icon-tile icon-tile--lg">${icon(s === 'printed' ? 'circle-check' : s === 'failed' || s === 'rejected' ? 'alert-circle' : s === 'expired' ? 'clock' : 'receipt')}</span>
           <div class="code">${esc(o.code)}</div>
           <h2>${active ? '<span class="spinner"></span> ' : ''}${head}</h2>
           ${body}

@@ -3,13 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
   <title>Print your files</title>
+  <meta name="theme-color" content="#DC2626">
+  <link rel="icon" href="/icon-192.png" type="image/png">
+  <script src="/theme.js"></script>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+  <header class="site-header"><div>
+    <a class="brand" href="/"><span class="logo"><img class="logo-mark" src="/logo.webp" alt="" width="32" height="32">Tool<span>Shoppy</span></span><span class="brand-tag">Print</span></a>
+    <button type="button" class="theme-toggle" aria-label="Toggle dark mode"><svg class="icon-svg sun" aria-hidden="true"><use href="/icons.svg#sun"></use></svg><svg class="icon-svg moon" aria-hidden="true"><use href="/icons.svg#moon"></use></svg></button>
+  </div></header>
   <main id="app" class="wrap" aria-live="polite"><p class="muted">Loading…</p></main>
-  <footer class="wrap help-links">Need to resize or compress a file first? <a href="https://toolshoppy.com/" target="_blank" rel="noopener">Free tools on ToolShoppy</a></footer>
+  <footer class="help-links">Need to resize or compress a file first? <a href="https://toolshoppy.com/" target="_blank" rel="noopener">Free tools on ToolShoppy</a></footer>
   <script src="/app.js"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 {
   "name": "toolshoppy-print",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "ToolShoppy Print: QR-code print shop app for Windows",
   "main": "server.js",
   "scripts": {
