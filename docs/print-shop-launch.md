@@ -37,6 +37,22 @@ Do not delete the `downloads` branch. Every version stays in Git history at abou
 ## Known limits
 
 - The installer is not code-signed, so Windows shows a warning.
-- Customers must be on the shop network.
+- The Wi-Fi QR requires the shop network. Online QR customers can use mobile data; the PC must be online.
 - Signature checking does not check certificate revocation.
 - The print app has no automatic updates.
+
+## Online orders 1.3.0 deployment
+
+The relay is a separate Railway service named `toolshoppy-print-relay` on the `relay` branch. Its persistent volume is mounted at `/data`. It uses one replica, Dockerfile builds, `/health` HTTP checks, no sleeping and failure restart. No volume backups should retain uploaded documents. The current public endpoint is `https://toolshoppy-print-relay-production.up.railway.app`.
+
+Environment variable names: `PORT`, `DATA_DIR`, `STORAGE_CAP_BYTES`, `NODE_ENV`, `PUBLIC_ORIGIN`, `RAILWAY_INGRESS`. The app supports `RELAY_URL` for development; the installer bundles the Railway HTTPS endpoint. Set the storage cap below the volume capacity to leave room for metadata and temporary writes.
+
+To recreate the service: create an empty service in the ToolShoppy Railway project, attach a volume at `/data`, set the variables, select the relay branch or upload that checkout, and configure the Dockerfile, one replica, no sleeping and `/health`. Generate a Railway HTTPS domain and use that exact origin for `PUBLIC_ORIGIN`.
+
+For the planned `print.toolshoppy.com`, add that custom domain to this relay service, then create a DNS-only CNAME named `print` pointing to the exact target Railway returns. Wait for TLS issuance and verify HTTPS before changing app links. DNS has not been changed as part of this Railway/GitHub-only release. Keep old links working and allow both origins in the response CSP during any migration.
+
+Release order: relay first, installer second, website third. Verify a synthetic order after each release. The shop must enable online orders explicitly and print the separate online poster. Pause and link rotation are in Settings. UPI confirmation is always manual.
+
+Rollback: pause online acceptance; roll back Railway to the prior compatible relay deployment without removing the volume; restore the previous installer ZIP and website version/checksum. Do not downgrade a PC with pending online files to 1.2.0 until the six-hour deadline passes and 1.3.0 cleanup runs. Version 1.2.0 does not enforce online expiry.
+
+Remaining real-world acceptance: actual Windows printers and duplex/trays, real phones on mobile data, GPay/PhonePe/Paytm transactions, clean-PC installation and unsigned-installer warnings. Have privacy/terms reviewed for the jurisdictions where shops operate.

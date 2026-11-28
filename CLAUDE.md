@@ -178,3 +178,6 @@ Remaining PDF suite (split, image-to-pdf, pdf-to-image)
 - `/tools/pdf/verify-signature/` must stay free of ads, analytics and cross-origin requests (see its CSP).
 - `assets/libs/pkijs.bundle.mjs` is pkijs 4.0.1 + asn1js 4.1.0 bundled with esbuild; roots are in `assets/js/sigverify/cca-roots.mjs`.
 - ToolShoppy Print (the Windows app) lives on the `print-app` branch of this repo (local folder `E:\Personal\print-shop`); its installer `ToolShoppy-Print.zip` is on the `downloads` branch. Release steps: `docs/print-shop-launch.md`. It uses this site's design tokens, font, icons and logo.
+
+## Online print orders exception (1.3.0)
+Online print orders alone may upload PDF/photo files through the separate Railway relay to a shop PC. This is the authorized exception to client-side-only, no server-side code and no uploads. Other tools remain local. The relay source lives on branch `relay`, outside the website checkout. Shops use outgoing HTTPS polling; online files and order details have a fixed six-hour upload-time expiry, including cleanup before startup. Never inspect or modify `E:\Personal\print-shop\data`; use a temporary DATA_DIR for tests. Use `npm run build:counter`, never `build:tools`.

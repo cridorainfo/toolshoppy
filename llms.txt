@@ -14,7 +14,7 @@
 
 ## Print shops, cyber cafes and Akshaya centres
 
-- [ToolShoppy Print](https://toolshoppy.com/print-shop/): Free Windows (10/11, 64-bit) software. Customers on the shop Wi-Fi scan a QR code, upload files and pay by UPI; the owner approves and prints. Detects printers, per-printer paper/tray/both-sides settings, flatbed/feeder scanning. No paid plans or account. It does not confirm payments automatically, and customers on mobile data cannot reach it without the shop's own tunnel. The setup guide is on the same page.
+- [ToolShoppy Print](https://toolshoppy.com/print-shop/): Free Windows 1.3.0 software with separate online and shop Wi-Fi QR codes. Online PDF/photo orders pass through a Railway relay to the shop PC over HTTPS, expire 6 hours after upload, and always need staff approval. A PC that was off deletes expired files at next start. Customers can use mobile data. Wi-Fi mode remains available offline. UPI is paid directly to the shop and is not automatically confirmed. No accounts, paid plans or commission.
 
 ## Counter tools (all run in the browser; files are not uploaded)
 

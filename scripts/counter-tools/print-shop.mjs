@@ -5,9 +5,9 @@ import { siteFooter } from '../lib/page-policy.mjs';
 const REPO = 'cridorainfo/toolshoppy';
 // The installer lives on the `downloads` branch. Update these three with every new build
 // (the app's `npm run package` prints them). See docs/print-shop-launch.md.
-const VERSION = '1.2.0';
+const VERSION = '1.3.0';
 const SIZE_MB = 55;
-const SHA256 = '184b3a9486bb04a11f0a11600a5099b9680ba411d6203230e211b4bd6b0ce094';
+const SHA256 = '0afeb2067b1a932b0db60f38f3f4eed7157cc67c03d31ca12986758bd5d8d297';
 export const DOWNLOAD_URL = `https://github.com/${REPO}/raw/downloads/ToolShoppy-Print.zip`;
 const PATH = '/print-shop/';
 const TITLE = 'Free Print Shop Software with QR Code Printing | ToolShoppy Print';
@@ -41,7 +41,7 @@ const GUIDE = [
   ['need', 'What you need', 'What you need', [
     'A computer with <strong>Windows 10 or 11 (64-bit)</strong> that stays on while the shop is open.',
     'A printer that already prints from that computer. A scanner is optional.',
-    'Shop Wi-Fi that customers can join.',
+    'Internet on the shop PC for online orders, or shop Wi-Fi for local orders.',
     'A UPI ID to receive payments.',
   ]],
   ['install', 'Install', '1. Install', [
@@ -61,7 +61,9 @@ const GUIDE = [
     'Press <strong>Save settings</strong>.',
   ]],
   ['open', 'Open', '3. Open for customers', [
-    'Connect the computer to the shop Wi-Fi.',
+    'For online orders, turn on <strong>Accept online orders</strong> in Settings and wait for <strong>Relay connected</strong>. Online orders always need approval. Use <strong>Pause online orders</strong> to stop new uploads.',
+    'Print the separate <strong>online QR poster</strong>. Customers can use mobile data or any Wi-Fi. Use <strong>Get a new link</strong> if the QR is abused; the old QR stops accepting new orders.',
+    'For local Wi-Fi orders, connect the computer to the shop Wi-Fi.',
     'Open the <strong>QR code</strong> tab, print the poster and put it on the counter with the Wi-Fi name and password.',
     'Test the whole journey with your own phone: scan, upload, pay ₹1 or more to your own UPI ID, then approve.',
     'Try each UPI app your customers use. Some apps limit payment links to personal UPI IDs; the QR code on the payment screen is the fallback.',
@@ -94,7 +96,8 @@ const GUIDE = [
     '<strong>Customers cannot open the page:</strong> check they are on the shop Wi-Fi, the black window is open, and the firewall allows Private networks. Some routers block devices from seeing each other (“AP isolation”).',
     '<strong>The QR opens the wrong address:</strong> in Settings choose the network address of your shop Wi-Fi and reprint the poster.',
     '<strong>Shows “Printed” but nothing came out:</strong> the app hands the job to Windows. Check the printer queue, paper and power.',
-    '<strong>Word or Excel files are refused:</strong> install LibreOffice (free) on the computer.',
+    '<strong>Relay unavailable:</strong> check the PC internet connection. Wi-Fi orders still work. Online uploads are blocked while the shop is offline or paused.',
+    '<strong>Word or Excel files are refused:</strong> online orders accept PDF, JPG, PNG and WebP only, up to 25 MB per file and 10 files per order. Wi-Fi mode can use LibreOffice for Office documents.',
     '<strong>Update:</strong> close the black window, download again, extract and run Install.cmd. Settings stay.',
     '<strong>Remove:</strong> run Uninstall.cmd in the folder %LOCALAPPDATA%\\Programs\\ToolShoppyPrint.',
   ]],
@@ -102,15 +105,15 @@ const GUIDE = [
 
 const FAQS = [
   ['Is ToolShoppy Print really free?', 'Yes. There are no paid plans, no per-page commission and no account. Your own paper, ink, internet and any payment charges are separate.'],
-  ['Do customer files go to ToolShoppy?', 'No. Files go from the customer’s phone to the shop computer over the shop network, and are deleted automatically after the time you set.'],
+  ['Do customer files go to ToolShoppy?', 'Online orders pass through the ToolShoppy relay server on Railway to the shop PC using HTTPS. Files and order details expire 6 hours after upload. If the PC is off, it deletes expired files before accepting work at next start. Wi-Fi orders go directly to the shop and keep their existing retention setting. Copies a shop saves or prints itself are outside automatic deletion.'],
   ['Does it confirm UPI payments automatically?', 'No. A personal UPI ID cannot tell the app that money arrived. Check your UPI app before approving each order.'],
-  ['Can customers print from mobile data or from home?', 'Not by default. They must be on the same network as the shop computer, unless you set up your own secure internet tunnel.'],
+  ['Can customers print from mobile data or from home?', 'Yes. Enable Accept online orders and print the online QR poster. The shop computer must be running and connected to the internet. The separate Wi-Fi QR still works without an internet connection.'],
   ['Which printers are supported?', 'Printers that print from Windows. The app lists them and shows what Windows reports about colour and both-sides support. Test yours before opening to customers.'],
   ['Does it work on Mac, Linux or Android?', 'The shop software runs on 64-bit Windows only. Customers can use any phone with a browser, and the ToolShoppy web tools work on phones and computers.'],
 ];
 
 const FEATURES = [
-  'Customers scan a QR code and upload from their phone',
+  'Separate online and Wi-Fi QR codes for customer uploads',
   'Finds your printers, with paper, tray and both-sides settings for each',
   'You approve each paid order before it prints',
   'Scan and copy with your Windows scanner',
@@ -166,7 +169,7 @@ ${FEATURES.map((f) => `      <li>${svg('check')} <span>${esc(f)}</span></li>`).j
       <p>In PowerShell, run <code>Get-FileHash ToolShoppy-Print.zip</code> and compare:</p>
       <code>${SHA256}</code>
     </details>
-    <div class="trust-badge">${svg('lock')} Customer files stay on your shop computer and are deleted automatically</div>
+    <div class="trust-badge">${svg('lock')} Online files pass through ToolShoppy and expire 6 hours after upload</div>
   </section>
 
   <section class="content-section">

@@ -784,7 +784,7 @@
       <div class="icon"><span class="icon-tile icon-tile--violet"><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#file-text"></use></svg></span></div>
       <h3><a href="/tools/misc/resume-maker/" class="tool-card-link">Resume Maker</a></h3>
       <p>Simple resume to PDF</p>
-    </div></div></section></details>
+    </div></div></section></details><div class="ad-slot ad-top"><span class="ad-label">Ad</span></div>
     </div>
     <section class="directory-tasks" aria-labelledby="task-title">
       <h2 id="task-title">Start with what you need</h2><p>You don’t need to know the tool’s name.</p>
@@ -794,7 +794,6 @@
         <button type="button" data-task-query="convert"><span>THE RIGHT FORMAT</span><strong>Convert a file</strong><small>Find the format you need →</small></button>
       </div>
     </section>
-    <div class="ad-slot ad-top"><span class="ad-label">Ad</span></div>
     <div class="ad-slot ad-incontent"><span class="ad-label">Ad</span></div>
     <h2 id="coming-section" class="section-title" style="display:none;"><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#clock"></use></svg> More Tools</h2>
     <div class="tool-grid" id="toolGrid" style="display:none;"></div>
@@ -803,7 +802,7 @@
   <section id="about-section" class="container" style="padding:48px 0 8px;">
     <div style="text-align:center;max-width:640px;margin:0 auto 28px;">
       <h2 class="section-title" style="justify-content:center;">Built around your privacy</h2>
-      <p style="color:var(--text-muted);">ToolShoppy converts, compresses, and edits everything locally inside your browser sandbox. Nothing is ever uploaded to a server.</p>
+      <p style="color:var(--text-muted);">Our browser tools convert, compress and edit files locally. Optional online print orders send files through ToolShoppy to your chosen shop with six-hour automatic expiry.</p>
     </div>
     <div class="feature-grid">
       <div class="feature-card">
@@ -1089,7 +1088,7 @@
       const grouped = items.filter(t => groupOf(t) === group.id || (group.id === 'image' && ['image-to-pdf', 'pdf-to-image'].includes(t.id)));
       html += section(group.id, group.label, group.description, orderedTools(grouped));
     }
-    if (overview) html += '</details>';
+    if (overview) html += '</details><div class="ad-slot ad-top"><span class="ad-label">Ad</span></div>';
     return html;
   }
   const featuredGrid = document.getElementById('featuredGrid');

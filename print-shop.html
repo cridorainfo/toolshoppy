@@ -38,7 +38,7 @@
   "description": "Free Windows software for print shops, cyber cafes and Akshaya centres: customers scan a QR code, upload and pay by UPI, you approve and print. Plus free counter tools.",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Windows 10, Windows 11",
-  "softwareVersion": "1.2.0",
+  "softwareVersion": "1.3.0",
   "fileSize": "55 MB",
   "downloadUrl": "https://github.com/cridorainfo/toolshoppy/raw/downloads/ToolShoppy-Print.zip",
   "offers": {
@@ -86,7 +86,7 @@
       "name": "Do customer files go to ToolShoppy?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Files go from the customer’s phone to the shop computer over the shop network, and are deleted automatically after the time you set."
+        "text": "Online orders pass through the ToolShoppy relay server on Railway to the shop PC using HTTPS. Files and order details expire 6 hours after upload. If the PC is off, it deletes expired files before accepting work at next start. Wi-Fi orders go directly to the shop and keep their existing retention setting. Copies a shop saves or prints itself are outside automatic deletion."
       }
     },
     {
@@ -102,7 +102,7 @@
       "name": "Can customers print from mobile data or from home?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not by default. They must be on the same network as the shop computer, unless you set up your own secure internet tunnel."
+        "text": "Yes. Enable Accept online orders and print the online QR poster. The shop computer must be running and connected to the internet. The separate Wi-Fi QR still works without an internet connection."
       }
     },
     {
@@ -161,7 +161,7 @@
       <div>
         <h2>ToolShoppy Print for Windows</h2>
         <ul class="ps-meta">
-          <li>Version 1.2.0</li>
+          <li>Version 1.3.0</li>
           <li>About 55 MB</li>
           <li>Windows 10 or 11, 64-bit</li>
           <li>Free</li>
@@ -171,7 +171,7 @@
     <a class="btn btn-primary btn-block ps-download-btn" id="psDownload" href="https://github.com/cridorainfo/toolshoppy/raw/downloads/ToolShoppy-Print.zip"><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#download"></use></svg> Download ToolShoppy Print</a>
     <p class="ct-help ps-center">One ZIP file from GitHub with everything inside. Then follow the <a href="#install">install steps</a>.</p>
     <ul class="ps-features">
-      <li><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#check"></use></svg> <span>Customers scan a QR code and upload from their phone</span></li>
+      <li><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#check"></use></svg> <span>Separate online and Wi-Fi QR codes for customer uploads</span></li>
       <li><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#check"></use></svg> <span>Finds your printers, with paper, tray and both-sides settings for each</span></li>
       <li><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#check"></use></svg> <span>You approve each paid order before it prints</span></li>
       <li><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#check"></use></svg> <span>Scan and copy with your Windows scanner</span></li>
@@ -181,9 +181,9 @@
     <details class="ps-sha">
       <summary>Check the file (SHA-256)</summary>
       <p>In PowerShell, run <code>Get-FileHash ToolShoppy-Print.zip</code> and compare:</p>
-      <code>184b3a9486bb04a11f0a11600a5099b9680ba411d6203230e211b4bd6b0ce094</code>
+      <code>0afeb2067b1a932b0db60f38f3f4eed7157cc67c03d31ca12986758bd5d8d297</code>
     </details>
-    <div class="trust-badge"><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#lock"></use></svg> Customer files stay on your shop computer and are deleted automatically</div>
+    <div class="trust-badge"><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#lock"></use></svg> Online files pass through ToolShoppy and expire 6 hours after upload</div>
   </section>
 
   <section class="content-section">
@@ -215,7 +215,7 @@
         <ol class="ps-steps">
           <li>A computer with <strong>Windows 10 or 11 (64-bit)</strong> that stays on while the shop is open.</li>
           <li>A printer that already prints from that computer. A scanner is optional.</li>
-          <li>Shop Wi-Fi that customers can join.</li>
+          <li>Internet on the shop PC for online orders, or shop Wi-Fi for local orders.</li>
           <li>A UPI ID to receive payments.</li>
         </ol>
       </div>
@@ -244,7 +244,9 @@
       <div class="ps-step-card" id="open">
         <h3>3. Open for customers</h3>
         <ol class="ps-steps">
-          <li>Connect the computer to the shop Wi-Fi.</li>
+          <li>For online orders, turn on <strong>Accept online orders</strong> in Settings and wait for <strong>Relay connected</strong>. Online orders always need approval. Use <strong>Pause online orders</strong> to stop new uploads.</li>
+          <li>Print the separate <strong>online QR poster</strong>. Customers can use mobile data or any Wi-Fi. Use <strong>Get a new link</strong> if the QR is abused; the old QR stops accepting new orders.</li>
+          <li>For local Wi-Fi orders, connect the computer to the shop Wi-Fi.</li>
           <li>Open the <strong>QR code</strong> tab, print the poster and put it on the counter with the Wi-Fi name and password.</li>
           <li>Test the whole journey with your own phone: scan, upload, pay ₹1 or more to your own UPI ID, then approve.</li>
           <li>Try each UPI app your customers use. Some apps limit payment links to personal UPI IDs; the QR code on the payment screen is the fallback.</li>
@@ -292,7 +294,8 @@
           <li><strong>Customers cannot open the page:</strong> check they are on the shop Wi-Fi, the black window is open, and the firewall allows Private networks. Some routers block devices from seeing each other (“AP isolation”).</li>
           <li><strong>The QR opens the wrong address:</strong> in Settings choose the network address of your shop Wi-Fi and reprint the poster.</li>
           <li><strong>Shows “Printed” but nothing came out:</strong> the app hands the job to Windows. Check the printer queue, paper and power.</li>
-          <li><strong>Word or Excel files are refused:</strong> install LibreOffice (free) on the computer.</li>
+          <li><strong>Relay unavailable:</strong> check the PC internet connection. Wi-Fi orders still work. Online uploads are blocked while the shop is offline or paused.</li>
+          <li><strong>Word or Excel files are refused:</strong> online orders accept PDF, JPG, PNG and WebP only, up to 25 MB per file and 10 files per order. Wi-Fi mode can use LibreOffice for Office documents.</li>
           <li><strong>Update:</strong> close the black window, download again, extract and run Install.cmd. Settings stay.</li>
           <li><strong>Remove:</strong> run Uninstall.cmd in the folder %LOCALAPPDATA%\Programs\ToolShoppyPrint.</li>
         </ol>
@@ -382,9 +385,9 @@
   <div class="content-section seo-faq">
     <h2>Frequently asked questions</h2>
     <div class="faq-item"><h3>Is ToolShoppy Print really free?</h3><p>Yes. There are no paid plans, no per-page commission and no account. Your own paper, ink, internet and any payment charges are separate.</p></div>
-    <div class="faq-item"><h3>Do customer files go to ToolShoppy?</h3><p>No. Files go from the customer’s phone to the shop computer over the shop network, and are deleted automatically after the time you set.</p></div>
+    <div class="faq-item"><h3>Do customer files go to ToolShoppy?</h3><p>Online orders pass through the ToolShoppy relay server on Railway to the shop PC using HTTPS. Files and order details expire 6 hours after upload. If the PC is off, it deletes expired files before accepting work at next start. Wi-Fi orders go directly to the shop and keep their existing retention setting. Copies a shop saves or prints itself are outside automatic deletion.</p></div>
     <div class="faq-item"><h3>Does it confirm UPI payments automatically?</h3><p>No. A personal UPI ID cannot tell the app that money arrived. Check your UPI app before approving each order.</p></div>
-    <div class="faq-item"><h3>Can customers print from mobile data or from home?</h3><p>Not by default. They must be on the same network as the shop computer, unless you set up your own secure internet tunnel.</p></div>
+    <div class="faq-item"><h3>Can customers print from mobile data or from home?</h3><p>Yes. Enable Accept online orders and print the online QR poster. The shop computer must be running and connected to the internet. The separate Wi-Fi QR still works without an internet connection.</p></div>
     <div class="faq-item"><h3>Which printers are supported?</h3><p>Printers that print from Windows. The app lists them and shows what Windows reports about colour and both-sides support. Test yours before opening to customers.</p></div>
     <div class="faq-item"><h3>Does it work on Mac, Linux or Android?</h3><p>The shop software runs on 64-bit Windows only. Customers can use any phone with a browser, and the ToolShoppy web tools work on phones and computers.</p></div>
   </div>
