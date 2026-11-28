@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Print poster</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    body { background: #fff; color: #111; }
+    .poster { max-width: 720px; margin: 0 auto; padding: 32px; text-align: center; display: grid; gap: 18px; }
+    .poster h1 { font-size: 2.6rem; }
+    .poster .sub { font-size: 1.4rem; }
+    .poster img { width: 70%; max-width: 420px; margin: 0 auto; }
+    .steps4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; font-size: .95rem; }
+    .steps4 div { border: 2px solid #111; border-radius: 12px; padding: 10px 6px; }
+    .steps4 b { display: block; font-size: 1.4rem; }
+    .rates { font-size: 1.1rem; }
+    .url { font: 600 1rem ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <div id="root" class="poster"><p>Loading…</p></div>
+  <div class="noprint" style="text-align:center;padding:16px"><button class="primary" id="print">Print this poster</button></div>
+  <script src="/poster.js"></script>
+</body>
+</html>
