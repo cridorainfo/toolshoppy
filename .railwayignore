@@ -1,0 +1,8 @@
+.git
+node_modules
+data
+.env*
+test-results
+
+test-results*.json
+test-results*.txt
