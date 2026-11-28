@@ -177,4 +177,4 @@ Remaining PDF suite (split, image-to-pdf, pdf-to-image)
 - Do not run `npm run build:tools` without checking its diff: its older page shell undoes later design changes on live pages.
 - `/tools/pdf/verify-signature/` must stay free of ads, analytics and cross-origin requests (see its CSP).
 - `assets/libs/pkijs.bundle.mjs` is pkijs 4.0.1 + asn1js 4.1.0 bundled with esbuild; roots are in `assets/js/sigverify/cca-roots.mjs`.
-- ToolShoppy Print (the Windows app) is a separate project; its installer is a GitHub release asset named `ToolShoppy-Print.zip`.
+- ToolShoppy Print (the Windows app) lives on the `print-app` branch of this repo (local folder `E:\Personal\print-shop`); its installer `ToolShoppy-Print.zip` is on the `downloads` branch. Release steps: `docs/print-shop-launch.md`. It uses this site's design tokens, font, icons and logo.

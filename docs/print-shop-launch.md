@@ -4,14 +4,15 @@ The public setup guide for vendors is https://toolshoppy.com/print-shop/. This f
 
 ## 1. Publish the installer (needed for each new version)
 
-1. In the print app folder: `npm test`, then `npm run package`. The result is `dist/ToolShoppy-Print.zip`.
-2. On GitHub, open this repository, then Releases, then "Draft a new release".
-3. Tag `print-v<version>` (example `print-v1.1.0`), title `ToolShoppy Print <version>`.
-4. Attach the file. Its name must stay exactly `ToolShoppy-Print.zip`.
-5. Mark it as the latest release and publish.
-6. Open https://toolshoppy.com/print-shop/ and check that the download button is active and shows the version.
+The app's source is on the `print-app` branch. The installer is a file on the `downloads` branch, and the site links to it directly.
 
-The download button always points at the latest release, so do not publish other releases in this repository as "latest" without that file.
+1. In the print app folder: raise the version in `package.json`, run `npm test`, then `npm run package`. Note the size and SHA-256 it prints.
+2. Commit and push the source to `print-app`.
+3. Replace `ToolShoppy-Print.zip` on the `downloads` branch (keep the name), update the version and SHA-256 in that branch's README, commit and push.
+4. Here, update `VERSION`, `SIZE_MB` and `SHA256` in `scripts/counter-tools/print-shop.mjs`, run `npm run build:counter`, commit and push `master`.
+5. Open https://toolshoppy.com/print-shop/ and check the version and the download.
+
+Do not delete the `downloads` branch. Every version stays in Git history at about 55 MB, and GitHub refuses single files over 100 MB, so move to GitHub Releases if releases become frequent or the file grows.
 
 ## 2. Before inviting vendors
 
@@ -28,7 +29,7 @@ The download button always points at the latest release, so do not publish other
 
 1. Send them https://toolshoppy.com/print-shop/. There is no signup and no fee.
 2. Install together: download, extract, `Install.cmd`, allow the firewall on private networks.
-3. Settings: UPI ID, prices, printers, test pages, then test mode off.
+3. Settings: UPI ID, prices, printers, then test mode off, print the test pages and save. Test pages do not print while test mode is on.
 4. Print the QR poster and write the Wi-Fi name and password on it.
 5. Do one real order with them watching, including checking the UPI app before approving.
 6. Show them the limits: the app cannot confirm payment, and "Printed" only means Windows accepted the job.

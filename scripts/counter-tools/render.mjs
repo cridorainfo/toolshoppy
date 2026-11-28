@@ -58,7 +58,7 @@ ${keywords ? `<meta name="keywords" content="${esc(keywords)}">\n` : ''}<link re
 <link rel="apple-touch-icon" href="/assets/img/icon-192.png?v=2">
 <link rel="preload" href="/assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/main.css?v=14">
-<link rel="stylesheet" href="/assets/css/counter.css?v=1">
+<link rel="stylesheet" href="/assets/css/counter.css?v=2">
 ${extraCss.map((c) => `<link rel="stylesheet" href="${c}">\n`).join('')}<link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#DC2626">
 ${schemas.map((s) => `<script type="application/ld+json">\n${json(s)}\n</script>`).join('\n')}

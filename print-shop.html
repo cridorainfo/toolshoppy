@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="/assets/img/icon-192.png?v=2">
 <link rel="preload" href="/assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/main.css?v=14">
-<link rel="stylesheet" href="/assets/css/counter.css?v=1">
+<link rel="stylesheet" href="/assets/css/counter.css?v=2">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#DC2626">
 <script type="application/ld+json">
@@ -38,7 +38,9 @@
   "description": "Free Windows software for print shops, cyber cafes and Akshaya centres: customers scan a QR code, upload and pay by UPI, you approve and print. Plus free counter tools.",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Windows 10, Windows 11",
-  "downloadUrl": "https://github.com/cridorainfo/toolshoppy/releases/latest/download/ToolShoppy-Print.zip",
+  "softwareVersion": "1.2.0",
+  "fileSize": "55 MB",
+  "downloadUrl": "https://github.com/cridorainfo/toolshoppy/raw/downloads/ToolShoppy-Print.zip",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -143,25 +145,173 @@
     <svg class="icon-svg crumb-sep" width="14" height="14" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-right"></use></svg>
     <span class="crumb-current">Print Shop</span>
   </nav>
-  <div class="tool-header">
-    <div class="icon-tile icon-tile--lg icon-tile--rose"><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#qrcode"></use></svg></div>
-    <h1>Free Print Shop Software and Counter Tools</h1>
-    <p>For print shops, cyber cafes and Akshaya centres. Customers scan, upload and pay by UPI; you approve and print. No plans, no signup, no commission.</p>
+  <div class="hero ps-hero">
+    <span class="hero-badge"><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#sparkles"></use></svg> Free for every shop · No signup</span>
+    <h1>Free <span class="hero-accent">Print Shop Software</span> and Counter Tools</h1>
+    <p>For print shops, cyber cafes and Akshaya centres. Customers scan, upload and pay by UPI; you approve and print.</p>
+    <div class="ps-hero-actions">
+      <a class="btn ps-btn-light" href="#download"><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#download"></use></svg> Download for Windows</a>
+      <a class="btn ps-btn-ghost" href="#guide">Read the setup guide</a>
+    </div>
   </div>
 
-  <div class="tool-card-main ps-download">
-    <h2>ToolShoppy Print for Windows</h2>
-    <p><a class="btn btn-accent" id="psDownload" href="https://github.com/cridorainfo/toolshoppy/releases/latest/download/ToolShoppy-Print.zip">Download ToolShoppy Print</a></p>
-    <p class="ct-help" id="psRelease">Free · Windows 10 or 11, 64-bit · about 55 MB · nothing else to install</p>
-    <ul>
-      <li>Customers scan a QR code and upload from their phone</li>
-      <li>Finds your printers; set paper, tray and both-sides per printer</li>
-      <li>You approve each paid order before it prints</li>
-      <li>Scan and copy with your Windows scanner</li>
-      <li>Files stay on your computer and are deleted automatically</li>
+  <section class="tool-card-main ps-download" id="download">
+    <div class="ps-download-head">
+      <span class="icon-tile icon-tile--lg icon-tile--rose"><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#qrcode"></use></svg></span>
+      <div>
+        <h2>ToolShoppy Print for Windows</h2>
+        <ul class="ps-meta">
+          <li>Version 1.2.0</li>
+          <li>About 55 MB</li>
+          <li>Windows 10 or 11, 64-bit</li>
+          <li>Free</li>
+        </ul>
+      </div>
+    </div>
+    <a class="btn btn-primary btn-block ps-download-btn" id="psDownload" href="https://github.com/cridorainfo/toolshoppy/raw/downloads/ToolShoppy-Print.zip"><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#download"></use></svg> Download ToolShoppy Print</a>
+    <p class="ct-help ps-center">One ZIP file from GitHub with everything inside. Then follow the <a href="#install">install steps</a>.</p>
+    <ul class="ps-features">
+      <li><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#check"></use></svg> <span>Customers scan a QR code and upload from their phone</span></li>
+      <li><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#check"></use></svg> <span>Finds your printers, with paper, tray and both-sides settings for each</span></li>
+      <li><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#check"></use></svg> <span>You approve each paid order before it prints</span></li>
+      <li><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#check"></use></svg> <span>Scan and copy with your Windows scanner</span></li>
+      <li><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#check"></use></svg> <span>No account, no paid plans, no commission</span></li>
     </ul>
-    <p class="ct-help"><strong>New software:</strong> run it in test mode and print test pages on your own printer before serving customers. It cannot confirm that a payment arrived.</p>
-  </div>
+    <p class="ps-note"><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#info-circle"></use></svg> <span><strong>Before you serve customers:</strong> print test pages on your own printer. The app cannot confirm that a payment arrived, and Windows warns you because it is not code-signed yet.</span></p>
+    <details class="ps-sha">
+      <summary>Check the file (SHA-256)</summary>
+      <p>In PowerShell, run <code>Get-FileHash ToolShoppy-Print.zip</code> and compare:</p>
+      <code>184b3a9486bb04a11f0a11600a5099b9680ba411d6203230e211b4bd6b0ce094</code>
+    </details>
+    <div class="trust-badge"><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#lock"></use></svg> Customer files stay on your shop computer and are deleted automatically</div>
+  </section>
+
+  <section class="content-section">
+    <h2>Start in four steps</h2>
+    <ol class="ps-quick">
+      <li><span class="icon-tile icon-tile--sm icon-tile--rose"><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#download"></use></svg></span><strong>1. Download</strong><span>Get the ZIP on your shop computer.</span></li>
+      <li><span class="icon-tile icon-tile--sm icon-tile--rose"><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#tool"></use></svg></span><strong>2. Install</strong><span>Extract all, then run Install.cmd.</span></li>
+      <li><span class="icon-tile icon-tile--sm icon-tile--rose"><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#settings"></use></svg></span><strong>3. Set up</strong><span>UPI ID, prices and printers.</span></li>
+      <li><span class="icon-tile icon-tile--sm icon-tile--rose"><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#qrcode"></use></svg></span><strong>4. Open</strong><span>Print the QR poster for your counter.</span></li>
+    </ol>
+  </section>
+
+  <section class="content-section" id="guide">
+    <h2>Setup guide for shop owners</h2>
+    <nav class="chip-row ps-toc" aria-label="Guide sections">
+      <a class="chip" href="#need">What you need</a>
+      <a class="chip" href="#install">Install</a>
+      <a class="chip" href="#setup">Set up</a>
+      <a class="chip" href="#open">Open</a>
+      <a class="chip" href="#daily">Every day</a>
+      <a class="chip" href="#scan">Scanning</a>
+      <a class="chip" href="#verify">Verifications</a>
+      <a class="chip" href="#apps">Apps</a>
+      <a class="chip" href="#help">Help</a>
+    </nav>
+    <div class="ps-guide">
+      <div class="ps-step-card" id="need">
+        <h3>What you need</h3>
+        <ol class="ps-steps">
+          <li>A computer with <strong>Windows 10 or 11 (64-bit)</strong> that stays on while the shop is open.</li>
+          <li>A printer that already prints from that computer. A scanner is optional.</li>
+          <li>Shop Wi-Fi that customers can join.</li>
+          <li>A UPI ID to receive payments.</li>
+        </ol>
+      </div>
+      <div class="ps-step-card" id="install">
+        <h3>1. Install</h3>
+        <ol class="ps-steps">
+          <li>Print a Windows test page first, so you know the printer works.</li>
+          <li>Press <strong>Download ToolShoppy Print</strong> above. In your Downloads folder, right-click the ZIP and choose <strong>Extract all</strong>.</li>
+          <li>Open the extracted folder, then the <strong>ToolShoppy-Print</strong> folder inside it, and double-click <strong>Install.cmd</strong>.</li>
+          <li>If Windows shows “Windows protected your PC”, choose <strong>More info</strong>, then <strong>Run anyway</strong>. If it asks whether to run the file, choose <strong>Run</strong>. The program is not code-signed yet.</li>
+          <li>Answer <strong>y</strong> or <strong>n</strong> when asked about starting with Windows. Wait for “Installed.”, then press any key to close the window.</li>
+          <li>Double-click <strong>ToolShoppy Print</strong> on the desktop. When Windows Firewall asks, allow <strong>Private networks</strong>.</li>
+        </ol>
+      </div>
+      <div class="ps-step-card" id="setup">
+        <h3>2. Set up your shop</h3>
+        <ol class="ps-steps">
+          <li>On the same computer, create the admin password on the page that opens.</li>
+          <li>Open <strong>Settings</strong> and enter your UPI ID, shop name and prices per page.</li>
+          <li>Under <strong>Printers found on this computer</strong>, press <strong>Use these</strong> or pick the black &amp; white and colour printers yourself. Leave colour on “No colour printing” if you have no colour printer.</li>
+          <li>For each printer set paper size, tray, scaling and whether to offer both sides.</li>
+          <li><strong>Test mode</strong> is on at first, and nothing is sent to the printer while it is on. Untick it, then press each test button. A page must come out of the right printer.</li>
+          <li>Press <strong>Save settings</strong>.</li>
+        </ol>
+      </div>
+      <div class="ps-step-card" id="open">
+        <h3>3. Open for customers</h3>
+        <ol class="ps-steps">
+          <li>Connect the computer to the shop Wi-Fi.</li>
+          <li>Open the <strong>QR code</strong> tab, print the poster and put it on the counter with the Wi-Fi name and password.</li>
+          <li>Test the whole journey with your own phone: scan, upload, pay ₹1 or more to your own UPI ID, then approve.</li>
+          <li>Try each UPI app your customers use. Some apps limit payment links to personal UPI IDs; the QR code on the payment screen is the fallback.</li>
+        </ol>
+      </div>
+      <div class="ps-step-card" id="daily">
+        <h3>4. Every day</h3>
+        <ol class="ps-steps">
+          <li>Start ToolShoppy Print and keep its black window open.</li>
+          <li>When an order appears under <strong>Needs approval</strong>, <strong>check your UPI app</strong> for that amount and note, then press <strong>Approve &amp; print</strong>.</li>
+          <li>For cash, find the order under “Customer is paying” and press <strong>Mark paid (cash)</strong>.</li>
+          <li>If a print fails, fix the printer and press <strong>Print again</strong>. It reprints the whole order.</li>
+          <li>Give a helper the optional staff PIN: they can approve and print but cannot change settings.</li>
+        </ol>
+      </div>
+      <div class="ps-step-card" id="scan">
+        <h3>5. Scanning and copies</h3>
+        <ol class="ps-steps">
+          <li>Open the <strong>Scan</strong> tab, choose your scanner, glass or feeder, and press <strong>Scan</strong>.</li>
+          <li>Add more pages if needed, then save the PDF or print copies.</li>
+          <li>If no scanner is listed, install its Windows driver and check that the Windows Scan app can use it.</li>
+        </ol>
+      </div>
+      <div class="ps-step-card" id="verify">
+        <h3>6. Verifications and other counter jobs</h3>
+        <ol class="ps-steps">
+          <li>Open <a href="/tools/pdf/verify-signature/">Verify PDF Signature</a> and choose the customer’s original PDF.</li>
+          <li>Read the result: it shows whether the file changed after signing, who signed it and whether the signer links to a CCA India root. It does <strong>not</strong> check revocation.</li>
+          <li>Check the <strong>signer name</strong>. A passed result does not by itself mean a government office signed the file.</li>
+          <li>For anything important, also verify on the issuing department’s website.</li>
+          <li>Ask the customer before opening identity documents, and delete copies from the counter computer afterwards.</li>
+        </ol>
+      </div>
+      <div class="ps-step-card" id="apps">
+        <h3>7. Install the apps</h3>
+        <ol class="ps-steps">
+          <li><strong>Dashboard:</strong> on the shop computer, press <strong>Install app</strong> in the dashboard (Chrome or Edge) to get its own window and icon.</li>
+          <li><strong>ToolShoppy on a phone or PC:</strong> open toolshoppy.com and choose <strong>Install app</strong> or <strong>Add to Home screen</strong> in the browser menu.</li>
+          <li>The dashboard can be installed only on the shop computer itself. Phones on the shop Wi-Fi use it in the browser.</li>
+        </ol>
+      </div>
+      <div class="ps-step-card" id="help">
+        <h3>If something goes wrong</h3>
+        <ol class="ps-steps">
+          <li><strong>Customers cannot open the page:</strong> check they are on the shop Wi-Fi, the black window is open, and the firewall allows Private networks. Some routers block devices from seeing each other (“AP isolation”).</li>
+          <li><strong>The QR opens the wrong address:</strong> in Settings choose the network address of your shop Wi-Fi and reprint the poster.</li>
+          <li><strong>Shows “Printed” but nothing came out:</strong> the app hands the job to Windows. Check the printer queue, paper and power.</li>
+          <li><strong>Word or Excel files are refused:</strong> install LibreOffice (free) on the computer.</li>
+          <li><strong>Update:</strong> close the black window, download again, extract and run Install.cmd. Settings stay.</li>
+          <li><strong>Remove:</strong> run Uninstall.cmd in the folder %LOCALAPPDATA%\Programs\ToolShoppyPrint.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>For customers</h2>
+    <div class="ps-step-card">
+      <ol class="ps-steps">
+        <li>Join the shop Wi-Fi and scan the QR code on the counter.</li>
+        <li>Add your files, choose colour, sides and copies, and check the price.</li>
+        <li>Pay by UPI, return to the page and press <strong>I have paid</strong>.</li>
+        <li>Wait for <strong>Ready to collect</strong> and show your order code.</li>
+      </ol>
+    </div>
+    <p class="ct-help">Need to shrink, merge or scan a file first? Use the tools below on your own phone.</p>
+  </section>
 
   <section class="content-section">
     <h2>Counter tools, free in your browser</h2>
@@ -229,88 +379,6 @@
     </div>
   </section>
 
-  <div class="content-section">
-    <h2>Setup guide for shop owners</h2>
-    <h3>What you need</h3>
-    <ul class="guide-list">
-      <li>A computer with <strong>Windows 10 or 11 (64-bit)</strong> that stays on while the shop is open.</li>
-      <li>A printer that already prints from that computer. A scanner is optional.</li>
-      <li>Shop Wi-Fi that customers can join.</li>
-      <li>A UPI ID to receive payments.</li>
-    </ul>
-    <h3>1. Install</h3>
-    <ul class="guide-list">
-      <li>Print a Windows test page first, so you know the printer works.</li>
-      <li>Press <strong>Download ToolShoppy Print</strong> above. In your Downloads folder, right-click the ZIP and choose <strong>Extract all</strong>.</li>
-      <li>Open the extracted folder and double-click <strong>Install.cmd</strong>.</li>
-      <li>If Windows shows “Windows protected your PC”, choose <strong>More info</strong>, then <strong>Run anyway</strong>. The program is not code-signed yet.</li>
-      <li>Double-click <strong>ToolShoppy Print</strong> on the desktop. When Windows Firewall asks, allow <strong>Private networks</strong>.</li>
-    </ul>
-    <h3>2. Set up your shop</h3>
-    <ul class="guide-list">
-      <li>On the same computer, create the admin password on the page that opens.</li>
-      <li>Open <strong>Settings</strong> and enter your UPI ID, shop name and prices per page.</li>
-      <li>Under <strong>Printers found on this computer</strong>, press <strong>Use these</strong> or pick the black &amp; white and colour printers yourself. Leave colour on “No colour printing” if you have no colour printer.</li>
-      <li>For each printer set paper size, tray, scaling and whether to offer both sides. Press <strong>Save settings</strong>.</li>
-      <li>Press the test buttons. When test mode is off, a test page must come out of the right printer. Then keep <strong>Test mode</strong> off and save.</li>
-    </ul>
-    <h3>3. Open for customers</h3>
-    <ul class="guide-list">
-      <li>Connect the computer to the shop Wi-Fi.</li>
-      <li>Open the <strong>QR code</strong> tab, print the poster and put it on the counter with the Wi-Fi name and password.</li>
-      <li>Test the whole journey with your own phone: scan, upload, pay ₹1 or more to your own UPI ID, then approve.</li>
-      <li>Try each UPI app your customers use. Some apps limit payment links to personal UPI IDs; the QR code on the payment screen is the fallback.</li>
-    </ul>
-    <h3>4. Every day</h3>
-    <ul class="guide-list">
-      <li>Start ToolShoppy Print and keep its black window open.</li>
-      <li>When an order appears under <strong>Needs approval</strong>, <strong>check your UPI app</strong> for that amount and note, then press <strong>Approve &amp; print</strong>.</li>
-      <li>For cash, find the order under “Customer is paying” and press <strong>Mark paid (cash)</strong>.</li>
-      <li>If a print fails, fix the printer and press <strong>Print again</strong>. It reprints the whole order.</li>
-      <li>Give a helper the optional staff PIN: they can approve and print but cannot change settings.</li>
-    </ul>
-    <h3>5. Scanning and copies</h3>
-    <ul class="guide-list">
-      <li>Open the <strong>Scan</strong> tab, choose your scanner, glass or feeder, and press <strong>Scan</strong>.</li>
-      <li>Add more pages if needed, then save the PDF or print copies.</li>
-      <li>If no scanner is listed, install its Windows driver and check that the Windows Scan app can use it.</li>
-    </ul>
-    <h3>6. Verifications and other counter jobs</h3>
-    <ul class="guide-list">
-      <li>Open <a href="/tools/pdf/verify-signature/">Verify PDF Signature</a> and choose the customer’s original PDF.</li>
-      <li>Read the result: it shows whether the file changed after signing, who signed it and whether the signer links to a CCA India root. It does <strong>not</strong> check revocation.</li>
-      <li>Check the <strong>signer name</strong>. A passed result does not by itself mean a government office signed the file.</li>
-      <li>For anything important, also verify on the issuing department’s website.</li>
-      <li>Ask the customer before opening identity documents, and delete copies from the counter computer afterwards.</li>
-    </ul>
-    <h3>7. Install the apps</h3>
-    <ul class="guide-list">
-      <li><strong>Dashboard:</strong> on the shop computer, press <strong>Install app</strong> in the dashboard (Chrome or Edge) to get its own window and icon.</li>
-      <li><strong>ToolShoppy on a phone or PC:</strong> open toolshoppy.com and choose <strong>Install app</strong> or <strong>Add to Home screen</strong> in the browser menu.</li>
-      <li>The dashboard can be installed only on the shop computer itself. Phones on the shop Wi-Fi use it in the browser.</li>
-    </ul>
-    <h3>If something goes wrong</h3>
-    <ul class="guide-list">
-      <li><strong>Customers cannot open the page:</strong> check they are on the shop Wi-Fi, the black window is open, and the firewall allows Private networks. Some routers block devices from seeing each other (“AP isolation”).</li>
-      <li><strong>The QR opens the wrong address:</strong> in Settings choose the network address of your shop Wi-Fi and reprint the poster.</li>
-      <li><strong>Shows “Printed” but nothing came out:</strong> the app hands the job to Windows. Check the printer queue, paper and power.</li>
-      <li><strong>Word or Excel files are refused:</strong> install LibreOffice (free) on the computer.</li>
-      <li><strong>Update:</strong> close the black window, download again and run Install.cmd. Settings stay.</li>
-      <li><strong>Remove:</strong> run Uninstall.cmd in the folder %LOCALAPPDATA%\Programs\ToolShoppyPrint.</li>
-    </ul>
-  </div>
-
-  <section class="content-section">
-    <h2>For customers</h2>
-    <ol>
-      <li>Join the shop Wi-Fi and scan the QR code on the counter.</li>
-      <li>Add your files, choose colour, sides and copies, and check the price.</li>
-      <li>Pay by UPI, return to the page and press <strong>I have paid</strong>.</li>
-      <li>Wait for <strong>Ready to collect</strong> and show your order code.</li>
-    </ol>
-    <p>Need to shrink, merge or scan a file first? Use the tools above on your own phone.</p>
-  </section>
-
   <div class="content-section seo-faq">
     <h2>Frequently asked questions</h2>
     <div class="faq-item"><h3>Is ToolShoppy Print really free?</h3><p>Yes. There are no paid plans, no per-page commission and no account. Your own paper, ink, internet and any payment charges are separate.</p></div>
@@ -323,7 +391,7 @@
 
   <section class="content-section">
     <h2>Software credits</h2>
-    <p>ToolShoppy Print includes Node.js, and uses SumatraPDF (GNU GPL v3, <a href="https://github.com/sumatrapdfreader/sumatrapdf" rel="noopener">source code</a>) to send pages to the printer. Licence notices are in the <code>licences</code> folder of the download.</p>
+    <p class="ct-help">ToolShoppy Print includes Node.js, and uses SumatraPDF (GNU GPL v3, <a href="https://github.com/sumatrapdfreader/sumatrapdf" rel="noopener">source code</a>) to send pages to the printer. Licence notices are in the <code>licences</code> folder of the download.</p>
   </section>
 </main>
 <footer class="site-footer">
@@ -344,24 +412,5 @@
 <script src="/assets/js/ga-config.js"></script>
 <script defer src="/assets/js/ads.js?v=9"></script>
 <script defer src="/assets/js/analytics.js"></script>
-<script>
-(function () {
-  var link = document.getElementById('psDownload'), info = document.getElementById('psRelease');
-  if (!window.fetch) return;
-  fetch('https://api.github.com/repos/cridorainfo/toolshoppy/releases/latest').then(function (r) {
-    if (r.status === 404) {
-      link.removeAttribute('href');
-      link.setAttribute('aria-disabled', 'true');
-      info.textContent = 'The installer is being prepared. Please check back soon.';
-      return null;
-    }
-    return r.ok ? r.json() : null;
-  }).then(function (release) {
-    if (!release) return;
-    var zip = (release.assets || []).filter(function (a) { return a.name === 'ToolShoppy-Print.zip'; })[0];
-    if (zip) info.textContent = 'Version ' + String(release.tag_name).replace(/^.*?v/, '') + ' · ' + Math.round(zip.size / 1048576) + ' MB · Windows 10 or 11, 64-bit';
-  }).catch(function () { /* keep the plain link */ });
-})();
-</script>
 </body>
 </html>
