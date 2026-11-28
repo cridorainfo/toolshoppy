@@ -16,6 +16,7 @@ const pricing = require('./lib/pricing');
 const printer = require('./lib/printer');
 const scanner = require('./lib/scanner');
 const { version } = require('./package.json');
+const online = require('./lib/online').createOnline();
 const { processUpload, docsSupported, UserError } = require('./lib/convert');
 
 const PORT = Number(process.env.PORT) || 3000;
@@ -82,6 +83,8 @@ function newCode() {
 
 function getOrder(req, res) {
   const o = ID_RE.test(req.params.id) ? db.orders[req.params.id] : null;
+  if (o && o.source === 'online' && !req.path.startsWith('/api/admin/')) { res.status(404).json({ error: 'Order not found.' }); return null; }
+  if (o && o.source === 'online' && Date.now() >= o.expiresAt) { online.cleanup(); res.status(410).json({ error: 'Order expired.' }); return null; }
   if (!o) {
     res.status(404).json({ error: 'Order not found.' });
     return null;
@@ -115,6 +118,8 @@ function viewOrder(o) {
   const p = prices(o);
   return {
     id: o.id,
+    source: o.source || 'wifi',
+    expiresAt: o.expiresAt || null,
     code: o.code,
     status: o.status,
     customerName: o.customerName || '',
@@ -175,6 +180,7 @@ function fixName(n) {
 }
 
 function startPrint(o) {
+  if (o.source === 'online' && Date.now() >= o.expiresAt) { online.cleanup(); return; }
   o.status = 'printing';
   o.approvedAt = o.approvedAt || Date.now();
   o.error = '';
@@ -190,8 +196,9 @@ function startPrint(o) {
         throw new Error('This order asks for both sides, which is turned off for that printer. Change it in Settings, then print again.');
       }
       for (const f of o.files) {
+        if (o.source === 'online' && Date.now() >= o.expiresAt) throw new Error('Online order expired.');
         if (f.deleted) throw new Error('Files were already deleted, so this order cannot be printed again.');
-        await printer.printFile(path.join(FILES_DIR, f.id + '.pdf'), f, db.settings);
+        await printer.printFile(path.join(FILES_DIR, f.id + '.pdf'), { ...f, expiresAt: o.source === 'online' ? o.expiresAt : undefined }, db.settings);
       }
       o.status = 'printed';
       o.printedAt = Date.now();
@@ -461,6 +468,18 @@ app.post('/api/admin/staff-pin', auth.requireRole('admin'), (req, res) => {
   res.json({ hasStaffPin: true });
 });
 
+// Online mutation keys survive retries and restart; they expire with the order.
+app.use('/api/admin/orders/:id', auth.requireRole('staff'), (req,res,next)=>{
+ const o=db.orders[req.params.id];
+ if(req.method!=='POST'||o?.source!=='online') return next();
+ const action=req.path;
+ const key=req.headers['x-operation-id'];
+ if(key && !/^[a-f0-9-]{32,36}$/.test(key)) return res.status(400).json({error:'Invalid operation ID.'});
+ if(req.path==='/reprint'&&!key) return res.status(400).json({error:'An operation ID is required for reprints.'});
+ if(key){o.operations ||= {};const prior=o.operations[key];if(prior){if(prior!==action)return res.status(409).json({error:'Operation already used.'});return res.json(viewOrder(o));}
+ const original=res.json.bind(res);res.json=(body)=>{if(res.statusCode<400){o.operations[key]=action;save();}return original(body);};}
+ next();
+});
 // ---------- admin: orders ----------
 app.get('/api/admin/orders', auth.requireRole('staff'), (req, res) => {
   const midnight = new Date();
@@ -477,7 +496,7 @@ app.get('/api/admin/orders', auth.requireRole('staff'), (req, res) => {
     }
   }
   const orders = all.sort((a, b) => b.createdAt - a.createdAt).slice(0, 150).map(viewOrder);
-  res.json({ role: req.session.role, orders, stats: { todayOrders, todayRevenue: todayPaise / 100, pending } });
+  res.json({ role: req.session.role, online: online.view(), orders, stats: { todayOrders, todayRevenue: todayPaise / 100, pending } });
 });
 
 function adminOrder(req, res) {
@@ -541,11 +560,15 @@ app.get('/api/admin/orders/:id/files/:fid/pdf', auth.requireRole('staff'), (req,
   });
 });
 
+app.get('/api/admin/online', auth.requireRole('staff'), (req,res)=>res.json(online.view()));
+app.post('/api/admin/online/rotate', auth.requireRole('admin'), wrap(async(req,res)=>res.json(await online.rotate())));
+app.get('/api/admin/online/qr.svg', auth.requireRole('staff'), wrap(async(req,res)=>{ const v=online.view(); if(!v.url)return res.status(409).json({error:'Enable online orders first.'}); res.type('svg').send(await QRCode.toString(v.url,{type:'svg',margin:2,width:400})); }));
 // ---------- admin: settings ----------
 function settingsView() {
   const s = db.settings;
   return {
     settings: s,
+    online: online.view(),
     hasStaffPin: !!db.auth.staffHash,
     customerUrl: customerUrl(),
     lanUrls: lanAddresses(),
@@ -611,6 +634,8 @@ app.put('/api/admin/settings', auth.requireRole('admin'), (req, res) => {
       }
       if ('duplex' in v) next[key].duplex = !!v.duplex;
     }
+    if ('onlineEnabled' in b) next.onlineEnabled = b.onlineEnabled === true;
+    if ('onlinePaused' in b) next.onlinePaused = b.onlinePaused === true;
     if ('dryRun' in b) next.dryRun = !!b.dryRun;
     if ('requireApproval' in b) next.requireApproval = !!b.requireApproval;
     if ('maxFileMB' in b) next.maxFileMB = Math.round(num(b.maxFileMB, 1, 200, 'Max file size'));
@@ -618,6 +643,7 @@ app.put('/api/admin/settings', auth.requireRole('admin'), (req, res) => {
     if ('retentionHours' in b) next.retentionHours = num(b.retentionHours, 0.1, 720, 'Keep files for (hours)');
     db.settings = next;
     save();
+    online.tick();
     res.json(settingsView());
   } catch (e) {
     if (e instanceof UserError) return res.status(400).json({ error: e.message });
@@ -760,10 +786,12 @@ app.use((err, req, res, next) => {
 
 // ---------- housekeeping ----------
 function cleanup() {
+  online.cleanup();
   const now = Date.now();
   const keepMs = db.settings.retentionHours * 3600 * 1000;
   let changed = false;
   for (const o of Object.values(db.orders)) {
+    if (o.source === 'online') continue;
     const age = now - o.updatedAt;
     if (o.status === 'draft' && age > 2 * 3600 * 1000) { o.status = 'expired'; deleteFiles(o); changed = true; }
     else if (o.status === 'awaiting_payment' && age > 3 * 3600 * 1000) { o.status = 'expired'; deleteFiles(o); changed = true; }
@@ -784,13 +812,13 @@ function cleanup() {
 
 function startupRepair() {
   // Remove temp uploads from a previous run and mark half-printed orders as failed.
-  for (const f of fs.readdirSync(TMP_DIR)) fsp.rm(path.join(TMP_DIR, f), { recursive: true, force: true }).catch(() => {});
+  for (const f of fs.readdirSync(TMP_DIR)) fs.rmSync(path.join(TMP_DIR, f), { recursive: true, force: true });
   const known = new Set();
   for (const o of Object.values(db.orders)) {
     if (o.status === 'printing') { o.status = 'failed'; o.error = 'The app was restarted while printing. Check the printer, then reprint.'; touch(o); }
     for (const f of o.files) if (!f.deleted) known.add(f.id + '.pdf');
   }
-  for (const f of fs.readdirSync(FILES_DIR)) if (!known.has(f)) fsp.unlink(path.join(FILES_DIR, f)).catch(() => {});
+  for (const f of fs.readdirSync(FILES_DIR)) if (!known.has(f)) fs.rmSync(path.join(FILES_DIR, f), { force: true });
   save();
 }
 
@@ -800,8 +828,10 @@ function openDashboard() {
   spawn('cmd', ['/c', 'start', '', `http://localhost:${PORT}/admin`], { detached: true, stdio: 'ignore' }).unref();
 }
 
+online.cleanup();
 startupRepair();
 cleanup();
+online.start();
 setInterval(cleanup, 10 * 60 * 1000).unref();
 
 app.listen(PORT, '0.0.0.0', (err) => {

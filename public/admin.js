@@ -15,7 +15,12 @@
 
   async function api(path, { method = 'GET', body } = {}) {
     const init = { method };
-    if (body !== undefined) { init.body = JSON.stringify(body); init.headers = { 'Content-Type': 'application/json' }; }
+    const opKey='online-action:'+path;
+    if(method==='POST' && path.startsWith('/api/admin/orders/')) {
+      let operation=sessionStorage.getItem(opKey);if(!operation){operation=crypto.randomUUID();sessionStorage.setItem(opKey,operation);}
+      init.headers={'X-Operation-Id':operation};
+    }
+    if (body !== undefined) { init.body = JSON.stringify(body); init.headers = { ...init.headers, 'Content-Type': 'application/json' }; }
     const res = await fetch(path, init);
     let data = null;
     try { data = await res.json(); } catch (_) { /* ignore */ }
@@ -24,6 +29,7 @@
       e.status = res.status;
       throw e;
     }
+    if(res.ok) sessionStorage.removeItem(opKey);
     return data;
   }
 
@@ -93,7 +99,7 @@
     return `
       <article class="card order ${o.status === 'paid_claimed' ? 'attn' : ''}" data-id="${o.id}">
         <div class="row between">
-          <div><span class="code" style="font-size:1.4rem">${esc(o.code)}</span> ${o.customerName ? `<b>· ${esc(o.customerName)}</b>` : ''}</div>
+          <div><span class="code" style="font-size:1.4rem">${esc(o.code)}</span> ${o.source === 'online' ? '<span class="pill">Online</span>' : ''} ${o.customerName ? `<b>· ${esc(o.customerName)}</b>` : ''}</div>
           <span class="pill ${cls}">${label}</span>
         </div>
         <div class="row between"><b style="font-size:1.3rem">${rs(o.total)}</b><span class="muted small">${hhmm(o.paidClaimedAt || o.createdAt)}${o.paidMethod === 'cash/manual' ? ' · cash' : ''}</span></div>
@@ -188,6 +194,11 @@
     return `
       <div class="cols">
         <section class="card stack">
+          <h2>Online orders</h2>
+          <label class="toggle"><input type="checkbox" id="onlineEnabled" ${s.onlineEnabled ? 'checked' : ''}><span><b>Accept online orders</b><br>Customers use their own internet. Files pass through ToolShoppy to this computer and expire 6 hours after upload. Approval is always required.</span></label>
+          <label class="toggle"><input type="checkbox" id="onlinePaused" ${s.onlinePaused ? 'checked' : ''}><span>Pause online orders</span></label>
+          <p id="online-status" data-online-state class="notice">${esc(d.online?.error || (d.online?.connected ? 'Relay connected' : 'Online orders off or connecting'))}</p>
+          <a class="btn" href="/online-poster" target="_blank" rel="noopener">Print online QR poster</a><p class="small" id="online-link">${esc(d.online?.url || "")}</p><button id="rotate-online" ${d.online?.url ? "" : "disabled"}>Get a new link</button><p class="small muted">This disables the old QR for new orders. Existing orders keep working.</p>
           <h2>Payment</h2>
           <label class="field">Your UPI ID<span class="hint">Customers pay to this ID, e.g. 9876543210@ybl</span>
             <input type="text" id="upiId" value="${esc(s.upiId)}" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
@@ -250,7 +261,7 @@
             <label class="field">Max file size (MB)<input type="number" id="maxFileMB" min="1" max="200" value="${s.maxFileMB}"></label>
             <label class="field">Max pages per file<input type="number" id="maxPagesPerFile" min="1" max="2000" value="${s.maxPagesPerFile}"></label>
           </div>
-          <label class="field">Delete customer files after (hours)<span class="hint">Counted from when an order finishes. Keep this short to protect customers' documents.</span>
+          <label class="field">Delete customer files after (hours)<span class="hint">For Wi-Fi orders, counted from completion. Online files always expire 6 hours after upload.</span>
             <input type="number" id="retentionHours" min="0.1" step="0.5" value="${s.retentionHours}"></label>
           <p class="muted small">Word/PowerPoint/Excel files: ${d.docsSupported ? '<b>supported</b> (LibreOffice found)' : '<b>not supported</b>. Install LibreOffice (free) on this laptop to enable them. PDFs and photos work already.'}</p>
         </section>
@@ -273,12 +284,13 @@
   function viewQr() {
     return `
       <section class="card stack center" style="max-width:420px;margin:0 auto">
-        <h2>Customer QR code</h2>
+        <h2>Shop Wi-Fi QR code</h2>
         <img src="/api/admin/qr.svg?t=${Date.now()}" alt="QR code for the customer print page" style="width:280px;max-width:100%;margin:0 auto;background:#fff;padding:8px;border-radius:10px">
         <p class="muted small" style="overflow-wrap:anywhere">${S.settings ? esc(S.settings.customerUrl) : ''}</p>
         <a class="btn primary" href="/poster" target="_blank" rel="noopener">Open printable poster</a>
         <p class="muted small">Customers must be on the same Wi-Fi as this laptop, unless you set up an internet link in Settings.</p>
-      </section>`;
+      </section>
+      <section class="card stack center" style="max-width:420px;margin:16px auto"><h2>Online QR code</h2><p>Customers can use mobile data. Turn on Accept online orders in Settings first.</p><a class="btn" href="/online-poster" target="_blank" rel="noopener">Open online poster</a></section>`;
   }
 
   // ---------- scanning ----------
@@ -369,6 +381,7 @@
     $app.innerHTML = `
       <div class="row between wrap-row"><h1>Shop dashboard</h1>
         <div class="row">${S.installPrompt ? '<button id="install-app">Install app</button>' : ''}<span class="pill grey">${admin ? 'Admin' : 'Staff'}</span><button id="logout">Log out</button></div></div>
+      <p class="notice small" data-online-state>${esc(S.online?.enabled ? (S.online.error || (S.online.connected ? (S.online.paused ? "Online orders paused" : "Online orders connected") : "Connecting to relay")) : "Online orders off. Wi-Fi mode is available.")}</p>
       ${admin && S.tab !== 'settings' ? checklist() : ''}
       <div class="tabs" role="tablist">${tabs.map(([k, l, id]) => `<button role="tab" data-tab="${k}" aria-selected="${S.tab === k}">${icon(id)}${l}</button>`).join('')}</div>
       ${body}`;
@@ -377,6 +390,12 @@
   async function loadOrders() {
     try {
       const r = await api('/api/admin/orders');
+      S.online = r.online;
+      if(S.settings) S.settings.online = r.online;
+      const onlineText = !r.online.enabled ? 'Online orders off. Wi-Fi mode is available.' : r.online.error || (r.online.connected ? (r.online.paused ? 'Online orders paused' : 'Online orders connected') : 'Connecting to relay');
+      document.querySelectorAll('[data-online-state]').forEach(el => el.textContent = onlineText);
+      const onlineLink=document.getElementById('online-link'); if(onlineLink)onlineLink.textContent=r.online.url;
+      const rotate=document.getElementById('rotate-online'); if(rotate)rotate.disabled=!r.online.url;
       const pending = r.stats.pending;
       if (S.lastPending >= 0 && pending > S.lastPending) { beep(); toast('New paid order!'); }
       S.lastPending = pending;
@@ -430,6 +449,8 @@
       payeeName: v('payeeName').value.trim(),
       shopName: v('shopName').value.trim(),
       prices,
+      onlineEnabled: v('onlineEnabled').checked,
+      onlinePaused: v('onlinePaused').checked,
       requireApproval: v('requireApproval').checked,
       dryRun: v('dryRun').checked,
       bwPrinter: v('bwPrinter').value,
@@ -535,6 +556,8 @@
       view();
       if (S.tab === 'settings' && !S.printers) loadPrinters();
       if (S.tab === 'scan' && !S.scanners) loadScanners();
+    } else if (t.id === 'rotate-online') {
+      t.disabled = true; try { await api('/api/admin/online/rotate', { method: 'POST' }); await loadSettings(); view(); } catch(e) { toast(e.message); t.disabled = false; }
     } else if (t.id === 'logout') {
       await api('/api/admin/logout', { method: 'POST' });
       S.settings = null; S.orders = []; S.stats = null; S.lastPending = -1; S.scan = null; S.tab = 'orders';

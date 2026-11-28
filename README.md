@@ -4,6 +4,14 @@ Shops install it from https://toolshoppy.com/print-shop/ (that page has the full
 
 A small web app that runs on your shop laptop. Customers scan a QR code, upload files, see the page count and price, pay by UPI, and you approve the order to print it on your printer.
 
+## Online orders (1.3.0)
+
+Online orders are off by default. In Settings, enable **Accept online orders**, save, wait for Relay connected and print the **online QR poster**. Customers use mobile data or any Wi-Fi. **Pause online orders** stops new uploads. **Get a new link** invalidates the previous QR for new orders while existing orders continue.
+
+Online PDF/JPG/PNG/WebP files pass through ToolShoppy's Railway relay to this PC over HTTPS. The PC calculates pages and prices. Staff approval is always required, even when Wi-Fi auto-print is enabled. The service never confirms UPI payment. Online files and order details expire six hours after first upload; shops cannot extend that. Startup deletes expired files before work resumes. Copies saved elsewhere and printed pages are outside cleanup. An offline PC can only delete when it starts again.
+
+The dashboard and Wi-Fi customer server are never forwarded by the relay. All relay connections are outbound. The bundled default relay URL is the Railway HTTPS hostname; developers can set RELAY_URL. Local test relays may use loopback HTTP only. Keep DATA_DIR temporary for tests and never inspect the real shop data folder.
+
 ## Start it
 
 Double-click **start.bat** (or run `npm start`). It opens the admin page.
@@ -52,7 +60,7 @@ On the shop computer the dashboard can be installed from the browser (**Install 
 
 ## Good to know
 
-- Customers must be on the same Wi-Fi as the laptop. For customers on mobile data you need an internet tunnel (for example Cloudflare Tunnel), then paste its link into Settings. Keep the laptop awake.
+- The Wi-Fi QR requires the same local network. The separate online QR works over mobile data. Keep the laptop awake; online mode needs internet.
 - Both-sides printing needs a printer that supports duplex. The app sends the choice to the printer driver.
 - **Printers:** install them in Windows first, then choose them in Settings. B&W files go to the B&W printer and colour files to the colour printer, so a mixed order comes out of both. With **No colour printing**, customers are not offered colour.
 - Word/PowerPoint/Excel: install LibreOffice (free) on the laptop. PDFs and photos work without it.

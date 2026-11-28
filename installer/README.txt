@@ -20,6 +20,12 @@ SET UP (once, on this computer)
      press the test buttons, check the pages that come out, then Save settings.
   4. QR code: print the poster and put it on the counter.
 
+ONLINE ORDERS (optional)
+  Settings: enable Accept online orders, save, wait for Relay connected.
+  Print the separate online QR poster. Customers can use mobile data.
+  Pause online orders stops uploads. Get a new link disables the old QR.
+  PDF, JPG, PNG and WebP only, up to 25 MB each and 10 files per order.
+
 EVERY DAY
   Keep the black window open. Check each payment in your UPI app before Approve & print.
 
@@ -31,4 +37,8 @@ REMOVE
 
 IMPORTANT
   The app cannot confirm that money arrived. Always check your UPI app.
-  Customer files are kept only on this computer and deleted automatically.
+  Wi-Fi files go directly to this computer and use the local retention setting.
+  Online PDF/photo orders pass through ToolShoppy to this PC over HTTPS.
+  Online files and order details expire 6 hours after upload. If the PC is off,
+  cleanup runs before work resumes at next start. Copies saved or printed by
+  the shop itself are outside automatic cleanup. Online approval is mandatory.
