@@ -31,5 +31,11 @@ test('real shop app: upload, reprice, mandatory approval, dry-run, restart and f
   await stop();clock+=6*3600000+1;relayState.cleanup();const dbPath=path.join(shopDir,'db.json');const db=JSON.parse(fs.readFileSync(dbPath));db.orders[o.id].expiresAt=Date.now()-1;const filePath=path.join(shopDir,'files',db.orders[o.id].files[0].id+'.pdf');assert.ok(fs.existsSync(filePath));fs.writeFileSync(dbPath,JSON.stringify(db));await start();
   assert.equal(fs.existsSync(filePath),false,'expired files deleted before server accepts work');assert.equal((await admin('/api/admin/orders/'+o.id+'/reprint','POST')).status,404);
   assert.equal((await call(base+'/api/orders','POST')).status,201,'Wi-Fi mode still works');
+  await admin('/api/admin/settings','PUT',{colorPrinter:'Synthetic Colour',duplexPrinter:'Synthetic Mono Duplex',duplexSetup:{color:false}});
+  await wait(async()=>{const s=(await call(relay+'/api/shops/'+link)).data;return s.color&&s.duplex.bw&&!s.duplex.color;});
+  await admin('/api/admin/settings','PUT',{duplexSetup:{color:true}});
+  await wait(async()=> (await call(relay+'/api/shops/'+link)).data.duplex.color);
+  await admin('/api/admin/settings','PUT',{duplexPrinter:'',duplexSetup:{color:false}});
+  await wait(async()=> (await call(relay+'/api/shops/'+link)).data.duplex.color);
  }finally{await stop();await new Promise(r=>server.close(r));fs.rmSync(dir,{recursive:true,force:true});}
 });
