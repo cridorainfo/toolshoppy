@@ -5,9 +5,9 @@ import { siteFooter } from '../lib/page-policy.mjs';
 const REPO = 'cridorainfo/toolshoppy';
 // The installer lives on the `downloads` branch. Update these three with every new build
 // (the app's `npm run package` prints them). See docs/print-shop-launch.md.
-const VERSION = '1.3.1';
+const VERSION = '1.4.0';
 const SIZE_MB = 55;
-const SHA256 = '611148f67167098a1296bd9239f9a5caa0130921f899a5fd2d0ca7575c4cbb13';
+const SHA256 = '38e43ca5e4b1f626460749f2d614d1ff6915b5d9a953e715c36aaa5e58cd3399';
 export const DOWNLOAD_URL = `https://github.com/${REPO}/raw/downloads/ToolShoppy-Print.zip`;
 const PATH = '/print-shop/';
 const TITLE = 'Free Print Shop Software with QR Code Printing | ToolShoppy Print';
@@ -56,7 +56,7 @@ const GUIDE = [
     'On the same computer, create the admin password on the page that opens.',
     'Open <strong>Settings</strong> and enter your UPI ID, shop name and prices per page.',
     'Under <strong>Printers found on this computer</strong>, press <strong>Use these</strong> or pick the black &amp; white and colour printers yourself. Leave colour on “No colour printing” if you have no colour printer.',
-    'For each printer set paper size, tray, scaling and whether to offer both sides.',
+    'Choose a dedicated <strong>Duplex printer</strong> for both-sides jobs, or leave it empty to use the B&amp;W / colour printer. You can select the same printer in all three assignments. Set paper, tray and scaling for each; enable duplex colour support only for a colour-capable printer.',
     '<strong>Test mode</strong> is on at first, and nothing is sent to the printer while it is on. Untick it, then press each test button. A page must come out of the right printer.',
     'Press <strong>Save settings</strong>.',
   ]],
@@ -114,7 +114,7 @@ const FAQS = [
 
 const FEATURES = [
   'Separate online and Wi-Fi QR codes for customer uploads',
-  'Finds your printers, with paper, tray and both-sides settings for each',
+  'Separate B&W, colour and duplex printer assignments, or one printer for all',
   'You approve each paid order before it prints',
   'Scan and copy with your Windows scanner',
   'No account, no paid plans, no commission',
