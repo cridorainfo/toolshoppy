@@ -78,7 +78,9 @@
   };
 
   function orderCard(o) {
-    const [label, cls] = STATUS[o.status] || [o.status, 'grey'];
+    const [label, cls] = o.status === 'paid_claimed' && o.paidMethod === 'cash/manual'
+      ? ['Cash recorded — approve to print', 'warn']
+      : STATUS[o.status] || [o.status, 'grey'];
     const files = o.files.map((f) => `
       <div class="ofile">
         <div class="row between"><b style="overflow-wrap:anywhere">${esc(f.name)}</b><span class="small muted">${rs(f.cost)}</span></div>
@@ -103,7 +105,7 @@
           <span class="pill ${cls}">${label}</span>
         </div>
         <div class="row between"><b style="font-size:1.3rem">${rs(o.total)}</b><span class="muted small">${hhmm(o.paidClaimedAt || o.createdAt)}${o.paidMethod === 'cash/manual' ? ' · cash' : ''}</span></div>
-        ${o.status === 'paid_claimed' ? `<div class="notice warn small">Check your UPI app for <b>${rs(o.total)}</b> with note <b>Print ${esc(o.code)}</b>, then approve.</div>` : ''}
+        ${o.status === 'paid_claimed' ? `<div class="notice warn small">${o.paidMethod === 'cash/manual' ? `Cash payment of <b>${rs(o.total)}</b> recorded by staff. Approve when ready to print.` : `Check your UPI app for <b>${rs(o.total)}</b> with note <b>Print ${esc(o.code)}</b>, then approve.`}</div>` : ''}
         ${o.error ? `<div class="notice bad small">${esc(o.error)}</div>` : ''}
         ${o.rejectReason ? `<div class="muted small">Reason: ${esc(o.rejectReason)}</div>` : ''}
         ${o.status === 'printed' && o.dryRun ? '<div class="muted small">Test mode: not sent to printer</div>' : ''}
@@ -241,7 +243,7 @@
         <section class="card stack">
           <h2>Approval</h2>
           <label class="toggle"><input type="checkbox" id="requireApproval" ${s.requireApproval ? 'checked' : ''}>
-            <span><b>I approve every order before it prints</b><br><span class="muted small">Recommended. Customers confirm payment themselves, so this is your chance to check your UPI app. If you turn it off, orders print as soon as a customer taps "I have paid", even if they have not.</span></span></label>
+            <span><b>I approve Wi-Fi orders before they print</b><br><span class="muted small">Recommended for Wi-Fi orders. Customers claim payment themselves; check your UPI app before approving. If you turn this off, Wi-Fi orders print after a customer taps "I have paid". Online orders always require staff approval.</span></span></label>
           <label class="toggle"><input type="checkbox" id="dryRun" ${s.dryRun ? 'checked' : ''}>
             <span><b>Test mode</b><br><span class="muted small">Does everything except send pages to the printer. Turn off when ready.</span></span></label>
         </section>
@@ -575,7 +577,7 @@
       t.disabled = true;
       try {
         await api(`/api/admin/orders/${card.dataset.id}/${act}`, { method: 'POST', body });
-        if (act === 'approve') toast('Sent to printer');
+        if (act === 'approve') toast(S.settings?.dryRun ? 'Test mode: no paper will be printed.' : 'Print job approved.');
       } catch (e) { toast(e.message); }
       await loadOrders();
       view();
