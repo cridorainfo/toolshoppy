@@ -2,7 +2,7 @@
 
 Free QR-code printing for print shops, cyber cafes and service centres. Windows 10 or 11, 64-bit. No account, no paid plans.
 
-**[Download ToolShoppy-Print.zip](https://github.com/cridorainfo/toolshoppy/raw/downloads/ToolShoppy-Print.zip)** (version 1.3.0, about 55 MB)
+**[Download ToolShoppy-Print.zip](https://github.com/cridorainfo/toolshoppy/raw/downloads/ToolShoppy-Print.zip)** (version 1.3.1, about 55 MB)
 
 Setup guide: https://toolshoppy.com/print-shop/
 
@@ -12,6 +12,6 @@ Setup guide: https://toolshoppy.com/print-shop/
 
 The program is not code-signed, so Windows will warn you before it runs.
 
-SHA-256: `0afeb2067b1a932b0db60f38f3f4eed7157cc67c03d31ca12986758bd5d8d297`
+SHA-256: `611148f67167098a1296bd9239f9a5caa0130921f899a5fd2d0ca7575c4cbb13`
 
 Source code is on the `print-app` branch. Licence notices for bundled software are in the `licences` folder of the ZIP.
