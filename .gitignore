@@ -6,3 +6,5 @@ data/
 test-results/
 test-results*.json
 test-results*.txt
+test-results*.pdf
+test-results*.png
