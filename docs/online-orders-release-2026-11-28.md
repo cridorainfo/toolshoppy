@@ -31,3 +31,17 @@ A real phone, real UPI payment and physical printer need an operator acceptance 
 The bundled relay address is the Railway domain. The planned print.toolshoppy.com custom domain is not configured; this release does not require it. DNS outside Railway was not changed.
 
 Offline PCs delete expired files on their next startup. Files manually copied or printed by a shop cannot be remotely erased. The service uses HTTPS, not end-to-end encryption. Physical printing cannot guarantee exactly-once execution after a machine or printer failure; staff must inspect before reprinting. Privacy text has not received legal review.
+
+## Browser follow-up — 29 November 2026, version 1.3.1
+
+The earlier browser-upload limitation is resolved: the browser file chooser worked in this session. Completed the customer and shop workflow against the live Railway relay using a fresh temporary shop and synthetic PDF/PNG files. Verified PDF upload, photo conversion, copies/duplex repricing (one PDF, two duplex copies = INR 3), checkout, payment claim, mandatory staff approval even with Wi-Fi auto-approval enabled, automatic dashboard refresh, customer completion, session recovery after reload, cash recording followed by separate approval, and pause propagation. All printing was simulated; no money moved and real shop data was untouched.
+
+Found and corrected a reproducible browser bug: a permanently rejected upload remained at the front of the pending queue, blocking subsequently selected valid files. Permanent file validation failures now report the filename and skip that item; temporary failures remain retryable without resending successful files or changing the upload operation ID. Retested a mixed invalid/valid selection through approval and completion in the live browser.
+
+Also clarified that the approval toggle controls Wi-Fi orders only, corrected the cash-payment approval notice, removed the misleading printer-sent toast, and corrected singular page counts. Browser verified the cash notice and customer completion; inspected the dark theme. The in-app browser does not support native prompt(), so the optional rejection dialog was not verified through this browser; server-side rejection remains covered by the existing app tests.
+
+Validation: 31 shop tests and 12 relay/client/integration tests passed. Added regression coverage for permanent rejection recovery and interrupted-upload retries. The final 1.3.1 installer was installed into a fresh temporary folder and its bundled runtime was smoke-tested. The website was regenerated with build:counter and the new installer checksum.
+
+Installer SHA-256: 611148f67167098a1296bd9239f9a5caa0130921f899a5fd2d0ca7575c4cbb13
+
+Real hardware printing, physical-phone UPI application handoff and actual payment remain operator acceptance checks. The browser flow itself is now verified end to end.

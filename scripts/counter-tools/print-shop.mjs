@@ -5,9 +5,9 @@ import { siteFooter } from '../lib/page-policy.mjs';
 const REPO = 'cridorainfo/toolshoppy';
 // The installer lives on the `downloads` branch. Update these three with every new build
 // (the app's `npm run package` prints them). See docs/print-shop-launch.md.
-const VERSION = '1.3.0';
+const VERSION = '1.3.1';
 const SIZE_MB = 55;
-const SHA256 = '0afeb2067b1a932b0db60f38f3f4eed7157cc67c03d31ca12986758bd5d8d297';
+const SHA256 = '611148f67167098a1296bd9239f9a5caa0130921f899a5fd2d0ca7575c4cbb13';
 export const DOWNLOAD_URL = `https://github.com/${REPO}/raw/downloads/ToolShoppy-Print.zip`;
 const PATH = '/print-shop/';
 const TITLE = 'Free Print Shop Software with QR Code Printing | ToolShoppy Print';
