@@ -14,6 +14,7 @@ const { db, save, FILES_DIR, TMP_DIR, SCANS_DIR } = require('./lib/store');
 const auth = require('./lib/auth');
 const pricing = require('./lib/pricing');
 const printer = require('./lib/printer');
+const routing = require('./lib/printer-routing');
 const scanner = require('./lib/scanner');
 const { version } = require('./package.json');
 const online = require('./lib/online').createOnline();
@@ -96,7 +97,7 @@ const prices = (o) => o.priceSnapshot || db.settings.prices;
 const colorEnabled = () => !!db.settings.colorPrinter;
 const NO_COLOR = 'Colour printing is not available at this shop. Choose Black & white.';
 const NO_DUPLEX = 'Both-sides printing is not available for this choice. Choose One side.';
-const duplexAllowed = (color) => (color ? db.settings.colorSetup : db.settings.bwSetup).duplex !== false;
+const duplexAllowed = (color) => routing.duplexAllowed(db.settings, color);
 
 function viewFile(o, f) {
   const p = prices(o);
@@ -621,7 +622,8 @@ app.put('/api/admin/settings', auth.requireRole('admin'), (req, res) => {
     }
     if ('bwPrinter' in b) next.bwPrinter = String(b.bwPrinter).slice(0, 200);
     if ('colorPrinter' in b) next.colorPrinter = String(b.colorPrinter).slice(0, 200);
-    for (const key of ['bwSetup', 'colorSetup']) {
+    if ('duplexPrinter' in b) next.duplexPrinter = String(b.duplexPrinter).slice(0, 200);
+    for (const key of ['bwSetup', 'colorSetup', 'duplexSetup']) {
       if (!(key in b)) continue;
       const v = b[key] || {};
       // Commas and quotes would add extra options to the print command, so they are removed.
@@ -633,6 +635,10 @@ app.put('/api/admin/settings', auth.requireRole('admin'), (req, res) => {
         next[key].scale = v.scale;
       }
       if ('duplex' in v) next[key].duplex = !!v.duplex;
+      if (key === 'duplexSetup' && 'color' in v) {
+        if (typeof v.color !== 'boolean') throw new UserError('Duplex printer colour support must be true or false.');
+        next[key].color = v.color;
+      }
     }
     if ('onlineEnabled' in b) next.onlineEnabled = b.onlineEnabled === true;
     if ('onlinePaused' in b) next.onlinePaused = b.onlinePaused === true;
@@ -661,7 +667,10 @@ app.get('/api/admin/printers', auth.requireRole('admin'), wrap(async (req, res) 
 }));
 
 app.post('/api/admin/test-print', auth.requireRole('admin'), wrap(async (req, res) => {
+  if (!['bw', 'color', 'duplex'].includes((req.body || {}).target)) return res.status(400).json({ error: 'Choose B&W, colour or duplex for the test.' });
   const color = (req.body || {}).target === 'color';
+  const duplex = (req.body || {}).target === 'duplex';
+  if (duplex && !duplexAllowed(false)) return res.status(400).json({ error: NO_DUPLEX });
   if (color && !colorEnabled()) return res.status(400).json({ error: 'Choose a colour printer first.' });
   const doc = await PDFDocument.create();
   const page = doc.addPage([595.28, 841.89]);
@@ -672,10 +681,14 @@ app.post('/api/admin/test-print', auth.requireRole('admin'), wrap(async (req, re
   page.drawRectangle({ x: 200, y: 600, width: 120, height: 60, color: rgb(0.9, 0.2, 0.2) });
   page.drawRectangle({ x: 340, y: 600, width: 120, height: 60, color: rgb(0.1, 0.7, 0.3) });
   page.drawText(new Date().toLocaleString(), { x: 60, y: 570, size: 11, font });
+  if (duplex) {
+    page.drawText('Duplex test: FRONT', { x: 60, y: 520, size: 20, font });
+    doc.addPage([595.28, 841.89]).drawText('Duplex test: BACK', { x: 60, y: 760, size: 24, font });
+  }
   const file = path.join(TMP_DIR, 'test-' + crypto.randomBytes(4).toString('hex') + '.pdf');
   await fsp.writeFile(file, await doc.save());
   try {
-    const r = await printer.printFile(file, { color, duplex: false, copies: 1, landscape: false }, db.settings);
+    const r = await printer.printFile(file, { color, duplex, copies: 1, landscape: false }, db.settings);
     res.json({ ok: true, dryRun: r.dryRun });
   } catch (e) {
     res.status(500).json({ error: 'Printing failed: ' + String(e.message || e).slice(0, 200) });

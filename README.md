@@ -45,7 +45,7 @@ Also, some UPI apps limit or decline payment links to personal IDs. Test with yo
 
 - **Payment:** UPI ID, name shown in the UPI app, shop name.
 - **Prices:** per page for B&W / colour, one side / both sides.
-- **Approval and printing:** require approval or auto-print, test mode, B&W and colour printer, and for each its paper, tray, scaling and both-sides option.
+- **Approval and printing:** require approval or auto-print, test mode, B&W, colour and optional dedicated duplex printer assignments, each with paper, tray and scaling settings.
 - **Customer link and QR:** uses the laptop's Wi-Fi address by default. If the laptop has several networks, pick the right one. You can also paste a fixed address or a tunnel link.
 - **Files and privacy:** size and page limits. Uploaded files are deleted this many hours after an order finishes (default 6). Unfinished carts are deleted after 2 to 3 hours.
 - **Logins:** admin password, and an optional **staff PIN**. Staff can see orders, approve, reject, reprint and mark cash payments, but cannot open Settings.
@@ -62,7 +62,7 @@ On the shop computer the dashboard can be installed from the browser (**Install 
 
 - The Wi-Fi QR requires the same local network. The separate online QR works over mobile data. Keep the laptop awake; online mode needs internet.
 - Both-sides printing needs a printer that supports duplex. The app sends the choice to the printer driver.
-- **Printers:** install them in Windows first, then choose them in Settings. B&W files go to the B&W printer and colour files to the colour printer, so a mixed order comes out of both. With **No colour printing**, customers are not offered colour.
+- **Printers:** install them in Windows first, then choose them in Settings. One-sided B&W and colour files use their respective assignments. Both-sides files use the dedicated duplex printer when assigned; leaving it empty preserves the B&W/colour routing. Select the same printer in all three assignments to use one machine for everything. A dedicated monochrome duplex printer disables colour duplex; enable its colour-support option only if the device can print colour. With **No colour printing**, customers are not offered colour.
 - Word/PowerPoint/Excel: install LibreOffice (free) on the laptop. PDFs and photos work without it.
 - Everything is stored in the `data` folder (settings, orders, temporary PDFs). Order history is kept 60 days.
 - Printing is done with SumatraPDF, bundled in the `pdf-to-printer` package.

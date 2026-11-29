@@ -55,6 +55,8 @@ test('settings saved by the old version keep their printer as the B&W printer', 
     const s = JSON.parse(out.toString());
     assert.equal(s.bwPrinter, 'Old Printer');
     assert.equal(s.colorPrinter, '');
+    assert.equal(s.duplexPrinter, '', 'upgrades keep the existing B&W/colour routing');
+    assert.equal(s.duplexSetup.color, false, 'dedicated duplex colour must be explicitly enabled');
     assert.equal('printerName' in s, false);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
@@ -74,6 +76,39 @@ test('both sides is refused when turned off for that printer', async () => {
   const s = { ...settings, bwSetup: { ...setup, duplex: false } };
   await assert.rejects(printFile('a.pdf', { ...file(false), duplex: true }, s), /Both-sides/);
   assert.equal(sent.length, 0);
+});
+
+test('dedicated duplex assignment overrides both colour modes and uses its own setup', async () => {
+  sent.length = 0;
+  const s = { ...settings, duplexPrinter: 'Duplex Device', duplexSetup: { paper: 'A3', scale: 'shrink', tray: 'Tray 3', color: true } };
+  for (const color of [false, true]) for (const duplex of [false, true]) {
+    await printFile('a.pdf', {color, duplex, copies: 2, landscape: color}, s);
+  }
+  assert.deepEqual(sent.map(o=>[o.printer,o.monochrome,o.side,o.copies]), [
+    ['HP LaserJet',true,'simplex',2],['Duplex Device',true,'duplexlong',2],
+    ['Colour Inkjet',false,'simplex',2],['Duplex Device',false,'duplexshort',2],
+  ]);
+  assert.deepEqual([sent[1].paperSize,sent[1].scale,sent[1].bin],['A3','shrink','Tray 3']);
+});
+
+test('one capable printer can handle all four job types; empty duplex assignment preserves old routing', async () => {
+  sent.length = 0;
+  const s={...settings,bwPrinter:'All in one',colorPrinter:'All in one',duplexPrinter:'All in one',duplexSetup:{...setup,color:true}};
+  for (const color of [false,true]) for (const duplex of [false,true]) await printFile('a.pdf',{...file(color),duplex},s);
+  assert.equal(sent.length,4);assert.ok(sent.every(o=>o.printer==='All in one'));
+  sent.length=0;
+  for(const color of [false,true])await printFile('a.pdf',{...file(color),duplex:true},{...settings,duplexPrinter:''});
+  assert.deepEqual(sent.map(o=>o.printer),['HP LaserJet','Colour Inkjet']);
+});
+
+test('mono duplex assignment refuses colour duplex without silently printing monochrome or falling back', async () => {
+  sent.length=0;
+  const s={...settings,duplexPrinter:'Mono duplex',duplexSetup:{color:false}};
+  await assert.rejects(printFile('a.pdf',{...file(true),duplex:true},s),/Both-sides/);
+  assert.equal(sent.length,0);
+  await printFile('a.pdf',file(true),s);
+  assert.equal(sent[0].printer,'Colour Inkjet');
+  await assert.rejects(printFile('a.pdf',{...file(false),duplex:true},{...s,bwSetup:{duplex:false}}),/Both-sides/);
 });
 
 const win = (name, extra = {}) => ({ name, isDefault: false, offline: false, port: 'USB001', driver: name, capabilities: ['Copies'], papers: ['A4'], trays: [], ...extra });

@@ -42,3 +42,12 @@ IMPORTANT
   Online files and order details expire 6 hours after upload. If the PC is off,
   cleanup runs before work resumes at next start. Copies saved or printed by
   the shop itself are outside automatic cleanup. Online approval is mandatory.
+
+PRINTER ASSIGNMENTS (1.4.0)
+  Settings has separate B&W, colour and duplex printer selections.
+  Both-sides jobs use the dedicated duplex printer when one is assigned.
+  Leave duplex empty to use the B&W or colour printer as before.
+  You can choose the same printer for all three roles.
+  Enable duplex colour support only for a colour-capable duplex printer.
+  Paper, tray and scaling can be set separately for each assignment.
+  Test duplex printer makes a two-page front/back test; test mode prints nothing.

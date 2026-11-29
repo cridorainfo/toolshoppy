@@ -174,8 +174,8 @@
         <label class="field">Page scaling<select id="${role}Scale">${opt('fit', 'Fit to paper', setup.scale)}${opt('shrink', 'Shrink only if too big', setup.scale)}${opt('noscale', 'Actual size', setup.scale)}</select></label>
       </div>
       ${trays.length || setup.tray ? `<label class="field">Paper tray<select id="${role}Tray">${opt('', 'Printer decides', setup.tray)}${setup.tray && !trays.includes(setup.tray) ? opt(setup.tray, setup.tray, setup.tray) : ''}${trays.map((t) => opt(t, t, setup.tray)).join('')}</select></label>` : `<input type="hidden" id="${role}Tray" value="">`}
-      <label class="toggle"><input type="checkbox" id="${role}Duplex" ${setup.duplex ? 'checked' : ''}>
-        <span><b>Offer both-sides printing</b>${p && !p.duplex ? '<br><span class="muted small">Windows says this printer cannot print both sides. Turn this off unless you know it can.</span>' : ''}</span></label>`;
+      ${role === 'duplex' ? '' : `<label class="toggle"><input type="checkbox" id="${role}Duplex" ${setup.duplex ? 'checked' : ''}>
+        <span><b>Offer both-sides printing for ${role === 'bw' ? 'B&amp;W' : 'colour'} jobs</b><br><span class="muted small">Uses the dedicated duplex printer when assigned; otherwise uses this printer.</span>${p && !p.duplex && !S.settings.settings.duplexPrinter ? '<br><span class="muted small">Windows says this printer cannot print both sides. Turn this off unless you know it can.</span>' : ''}</span></label>`}`;
   }
 
   // ---------- settings ----------
@@ -238,6 +238,16 @@
             <select id="colorPrinter">${printerOptions(s.colorPrinter, 'No colour printing')}</select></label>
           ${setupFields('color', s.colorSetup, s.colorPrinter)}
           <button data-test="color">Test colour printer</button>
+        </section>
+
+        <section class="card stack">
+          <h2>Duplex printing</h2>
+          <p class="muted small">Both-sides jobs go to this printer instead of the B&amp;W or colour printer. Choose the same printer in all three assignments to use one machine for everything. Leave this assignment empty to keep using each colour mode's printer.</p>
+          <label class="field">Duplex printer<select id="duplexPrinter">${printerOptions(s.duplexPrinter, 'Use the B&W / colour printer')}</select></label>
+          ${setupFields('duplex', s.duplexSetup, s.duplexPrinter)}
+          <label class="toggle"><input type="checkbox" id="duplexColor" ${s.duplexSetup.color ? 'checked' : ''}><span><b>Dedicated duplex printer supports colour</b><br><span class="muted small">Only enable for a colour-capable printer. Otherwise colour duplex is not offered; colour one-sided printing still uses the colour printer.</span></span></label>
+          ${s.duplexPrinter && printerByName(s.duplexPrinter) && !printerByName(s.duplexPrinter).duplex ? '<p class="notice warn small">Windows does not report duplex support for this printer. Confirm its capabilities before accepting both-sides jobs.</p>' : ''}
+          <button data-test="duplex">Test duplex printer (2 pages)</button>
         </section>
 
         <section class="card stack">
@@ -436,7 +446,7 @@
   // ---------- settings save ----------
   function readSetup(role) {
     const v = (id) => document.getElementById(role + id);
-    return { paper: v('Paper').value.trim(), scale: v('Scale').value, tray: v('Tray').value, duplex: v('Duplex').checked };
+    return { paper: v('Paper').value.trim(), scale: v('Scale').value, tray: v('Tray').value, ...(role === 'duplex' ? { color: v('Color').checked } : { duplex: v('Duplex').checked }) };
   }
 
   function collectSettings() {
@@ -457,8 +467,10 @@
       dryRun: v('dryRun').checked,
       bwPrinter: v('bwPrinter').value,
       colorPrinter: v('colorPrinter').value,
+      duplexPrinter: v('duplexPrinter').value,
       bwSetup: readSetup('bw'),
       colorSetup: readSetup('color'),
+      duplexSetup: readSetup('duplex'),
       publicUrl: v('publicUrl').value.trim(),
       maxFileMB: Number(v('maxFileMB').value),
       maxPagesPerFile: Number(v('maxPagesPerFile').value),
@@ -520,7 +532,10 @@
     else if (t.id === 'scanCopies') c.copies = Math.min(99, Math.max(1, parseInt(t.value, 10) || 1));
     else if (t.id === 'scanPrintColor') c.printColor = t.value === 'color';
     // A different printer has different papers and trays.
-    else if (t.id === 'bwPrinter' || t.id === 'colorPrinter') redrawSettings();
+    else if (t.id === 'bwPrinter' || t.id === 'colorPrinter' || t.id === 'duplexPrinter') {
+      if (t.id === 'duplexPrinter') document.getElementById('duplexColor').checked = !!printerByName(t.value)?.color;
+      redrawSettings();
+    }
   });
 
   window.addEventListener('beforeinstallprompt', (ev) => {

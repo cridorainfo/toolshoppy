@@ -350,3 +350,27 @@ test('dashboard can be installed as an app', async () => {
   assert.equal((await req('GET', '/sw-admin.js', { auth: false })).status, 200);
   for (const icon of ['/icon-192.png', '/icon-512.png']) assert.equal((await req('GET', icon, { auth: false })).status, 200);
 });
+
+test('duplex assignments persist, control customer availability and provide a two-page test', async () => {
+  const body={bwPrinter:'Mono',colorPrinter:'Colour',duplexPrinter:'Dedicated',duplexSetup:{paper:'A3',scale:'shrink',tray:'Tray 2',color:false},dryRun:true};
+  const saved=await req('PUT','/api/admin/settings',{body});
+  assert.equal(saved.status,200);
+  const s=(await req('GET','/api/admin/settings')).data.settings;
+  assert.equal(s.duplexPrinter,'Dedicated');assert.deepEqual(s.duplexSetup,body.duplexSetup);
+  assert.deepEqual((await req('GET','/api/config',{auth:false})).data.duplex,{bw:true,color:false});
+  assert.equal((await req('PUT','/api/admin/settings',{body:{duplexSetup:{color:'false'}}})).status,400);
+  assert.equal((await req('PUT','/api/admin/settings',{body:{duplexSetup:{scale:'bad'}}})).status,400);
+  const d=(await req('POST','/api/orders',{auth:false})).data;
+  const up=await req('POST',`/api/orders/${d.id}/files`,{auth:false,form:fileForm([['duplex.pdf',await makePdf(2),'application/pdf']])});
+  const endpoint=`/api/orders/${d.id}/files/${up.data.order.files[0].id}`;
+  assert.equal((await req('PATCH',endpoint,{auth:false,body:{color:true,duplex:true}})).status,400);
+  await req('PUT','/api/admin/settings',{body:{duplexSetup:{color:true}}});
+  assert.equal((await req('PATCH',endpoint,{auth:false,body:{color:true,duplex:true}})).status,200);
+  const testPrint=await req('POST','/api/admin/test-print',{body:{target:'duplex'}});
+  assert.equal(testPrint.status,200);assert.equal(testPrint.data.dryRun,true);
+  const pdfs=fs.readdirSync(path.join(DATA,'tmp')).filter(x=>x.startsWith('test-'));
+  assert.ok((await Promise.all(pdfs.map(async x=>(await PDFDocument.load(fs.readFileSync(path.join(DATA,'tmp',x)))).getPageCount()))).includes(2));
+  assert.equal((await req('POST','/api/admin/test-print',{body:{target:'other'}})).status,400);
+  await req('PUT','/api/admin/settings',{body:{duplexPrinter:'',duplexSetup:{color:false}}});
+  assert.deepEqual((await req('GET','/api/config',{auth:false})).data.duplex,{bw:true,color:true});
+});
