@@ -28,12 +28,12 @@ const TOOLS = [
   ['/akshaya/', 'building-bank', 'slate', 'Akshaya Work Desk', 'Application workflows'],
 ];
 
-// [icon, title, text]
-const QUICK = [
-  ['download', 'Download', 'Get the ZIP on your shop computer.'],
-  ['tool', 'Install', 'Extract all, then run Install.cmd.'],
-  ['settings', 'Set up', 'UPI ID, prices and printers.'],
-  ['qrcode', 'Open', 'Print the QR poster for your counter.'],
+const ONBOARDING = [
+  ['vendor-download', '1. Download and install', 'On your Windows 10 or 11 (64-bit) shop PC, <a href="#download">download ToolShoppy Print</a>. Extract the ZIP, open the ToolShoppy-Print folder and run <strong>Install.cmd</strong>. Start the desktop app and create your admin password. No vendor signup is needed.'],
+  ['vendor-payment', '2. Add your shop and UPI', 'In <strong>Settings</strong>, enter your shop name, UPI ID, payee name and prices per page. Payments go directly to your UPI account. Keep <strong>Test mode</strong> on for the first practice order and press <strong>Save settings</strong>.'],
+  ['vendor-printers', '3. Assign your printers', 'Install each printer in Windows first. In Settings, choose your <strong>Black &amp; white printer</strong>, <strong>Colour printer</strong> and optional <strong>Duplex printer</strong>. You can select the same printer for all three. Leave duplex unassigned to use the B&amp;W / colour printer for both sides. Enable duplex colour support only if that printer supports it. Set paper size, tray and scaling, then save.'],
+  ['vendor-qr', '4. Get your online QR', 'Keep the app running and connect the PC to the internet. In Settings, enable <strong>Accept online orders</strong>, leave <strong>Pause online orders</strong> off and save. Wait for a connected status, then choose <strong>Print online QR poster</strong>. Use this QR for customers on mobile data or any Wi-Fi. The separate Wi-Fi poster works only on the shop network.'],
+  ['vendor-test', '5. Test an order, then open', 'With <strong>Test mode</strong> still on, scan your online QR with your phone and upload a sample PDF or photo. Choose copies and sides, check the price and press <strong>Continue to payment</strong>. For this practice order only, use <strong>Mark paid (cash)</strong> in the shop dashboard, then <strong>Approve &amp; print</strong>. The phone should show <strong>Ready to collect</strong> and a test-mode notice; no money or paper is needed. Next, turn Test mode off, save and use the printer test buttons to check actual output, including the two-page duplex test. Check that the payment screen shows your UPI recipient before displaying the online poster for customers.'],
 ];
 
 // [anchor, short label, heading, [steps]]
@@ -65,7 +65,7 @@ const GUIDE = [
     'Print the separate <strong>online QR poster</strong>. Customers can use mobile data or any Wi-Fi. Use <strong>Get a new link</strong> if the QR is abused; the old QR stops accepting new orders.',
     'For local Wi-Fi orders, connect the computer to the shop Wi-Fi.',
     'Open the <strong>QR code</strong> tab, print the poster and put it on the counter with the Wi-Fi name and password.',
-    'Test the whole journey with your own phone: scan, upload, pay ₹1 or more to your own UPI ID, then approve.',
+    'Complete the <a href="#vendor-test">practice order and physical printer checks</a> before serving customers. For real orders, verify that payment arrived in your UPI app before approving.',
     'Try each UPI app your customers use. Some apps limit payment links to personal UPI IDs; the QR code on the payment screen is the fallback.',
   ]],
   ['daily', 'Every day', '4. Every day', [
@@ -93,7 +93,7 @@ const GUIDE = [
     'The dashboard can be installed only on the shop computer itself. Phones on the shop Wi-Fi use it in the browser.',
   ]],
   ['help', 'Help', 'If something goes wrong', [
-    '<strong>Customers cannot open the page:</strong> check they are on the shop Wi-Fi, the black window is open, and the firewall allows Private networks. Some routers block devices from seeing each other (“AP isolation”).',
+    '<strong>Wi-Fi QR will not open:</strong> check the phone is on the shop Wi-Fi, the black window is open, and the firewall allows Private networks. Some routers block devices from seeing each other (“AP isolation”). For the online QR, check the PC internet connection and that online orders are enabled and not paused.',
     '<strong>The QR opens the wrong address:</strong> in Settings choose the network address of your shop Wi-Fi and reprint the poster.',
     '<strong>Shows “Printed” but nothing came out:</strong> the app hands the job to Windows. Check the printer queue, paper and power.',
     '<strong>Relay unavailable:</strong> check the PC internet connection. Wi-Fi orders still work. Online uploads are blocked while the shop is offline or paused.',
@@ -141,7 +141,7 @@ ${header()}
     <p>For print shops, cyber cafes and Akshaya centres. Customers scan, upload and pay by UPI; you approve and print.</p>
     <div class="ps-hero-actions">
       <a class="btn ps-btn-light" href="#download">${svg('download')} Download for Windows</a>
-      <a class="btn ps-btn-ghost" href="#guide">Read the setup guide</a>
+      <a class="btn ps-btn-ghost" href="#vendor-guide">Set up your shop</a>
     </div>
   </div>
 
@@ -172,11 +172,14 @@ ${FEATURES.map((f) => `      <li>${svg('check')} <span>${esc(f)}</span></li>`).j
     <div class="trust-badge">${svg('lock')} Online files pass through ToolShoppy and expire 6 hours after upload</div>
   </section>
 
-  <section class="content-section">
-    <h2>Start in four steps</h2>
-    <ol class="ps-quick">
-${QUICK.map(([icon, title, text], i) => `      <li><span class="icon-tile icon-tile--sm icon-tile--rose">${svg(icon)}</span><strong>${i + 1}. ${esc(title)}</strong><span>${esc(text)}</span></li>`).join('\n')}
-    </ol>
+  <section class="content-section" id="vendor-guide" aria-labelledby="vendor-guide-title">
+    <h2 id="vendor-guide-title">Start taking orders: a guide for shop owners</h2>
+    <p>You need a Windows PC, a working printer, internet and a UPI ID. No account, registration form or commission.</p>
+    <div class="ps-guide">
+${ONBOARDING.map(([id, title, body]) => `      <div class="ps-step-card" id="${id}"><h3>${esc(title)}</h3><p>${body}</p></div>`).join('\n')}
+    </div>
+    <p class="ps-note">${svg('info-circle')} <span><strong>For every real order:</strong> check your UPI app before approving. “I have paid” is a customer claim, not payment confirmation. Keep the app and internet running; pause online orders when you cannot accept new work.</span></p>
+    <p class="ct-help">Online files pass through ToolShoppy and expire 6 hours after upload. An offline shop PC deletes expired files when it next starts. <a href="/privacy/">Read the privacy policy</a>. Need more detail? <a href="#guide">See the full setup guide and troubleshooting</a>.</p>
   </section>
 
   <section class="content-section" id="guide">
@@ -198,7 +201,7 @@ ${steps.map((s) => `          <li>${s}</li>`).join('\n')}
     <h2>For customers</h2>
     <div class="ps-step-card">
       <ol class="ps-steps">
-        <li>Join the shop Wi-Fi and scan the QR code on the counter.</li>
+        <li>Scan the shop’s online QR using mobile data or any Wi-Fi. For its Wi-Fi QR, join the shop network first.</li>
         <li>Add your files, choose colour, sides and copies, and check the price.</li>
         <li>Pay by UPI, return to the page and press <strong>I have paid</strong>.</li>
         <li>Wait for <strong>Ready to collect</strong> and show your order code.</li>

@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="/assets/img/icon-192.png?v=2">
 <link rel="preload" href="/assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/main.css?v=14">
-<link rel="stylesheet" href="/assets/css/counter.css?v=2">
+<link rel="stylesheet" href="/assets/css/counter.css?v=3">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#DC2626">
 <script type="application/ld+json">
@@ -151,7 +151,7 @@
     <p>For print shops, cyber cafes and Akshaya centres. Customers scan, upload and pay by UPI; you approve and print.</p>
     <div class="ps-hero-actions">
       <a class="btn ps-btn-light" href="#download"><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#download"></use></svg> Download for Windows</a>
-      <a class="btn ps-btn-ghost" href="#guide">Read the setup guide</a>
+      <a class="btn ps-btn-ghost" href="#vendor-guide">Set up your shop</a>
     </div>
   </div>
 
@@ -186,14 +186,18 @@
     <div class="trust-badge"><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#lock"></use></svg> Online files pass through ToolShoppy and expire 6 hours after upload</div>
   </section>
 
-  <section class="content-section">
-    <h2>Start in four steps</h2>
-    <ol class="ps-quick">
-      <li><span class="icon-tile icon-tile--sm icon-tile--rose"><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#download"></use></svg></span><strong>1. Download</strong><span>Get the ZIP on your shop computer.</span></li>
-      <li><span class="icon-tile icon-tile--sm icon-tile--rose"><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#tool"></use></svg></span><strong>2. Install</strong><span>Extract all, then run Install.cmd.</span></li>
-      <li><span class="icon-tile icon-tile--sm icon-tile--rose"><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#settings"></use></svg></span><strong>3. Set up</strong><span>UPI ID, prices and printers.</span></li>
-      <li><span class="icon-tile icon-tile--sm icon-tile--rose"><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#qrcode"></use></svg></span><strong>4. Open</strong><span>Print the QR poster for your counter.</span></li>
-    </ol>
+  <section class="content-section" id="vendor-guide" aria-labelledby="vendor-guide-title">
+    <h2 id="vendor-guide-title">Start taking orders: a guide for shop owners</h2>
+    <p>You need a Windows PC, a working printer, internet and a UPI ID. No account, registration form or commission.</p>
+    <div class="ps-guide">
+      <div class="ps-step-card" id="vendor-download"><h3>1. Download and install</h3><p>On your Windows 10 or 11 (64-bit) shop PC, <a href="#download">download ToolShoppy Print</a>. Extract the ZIP, open the ToolShoppy-Print folder and run <strong>Install.cmd</strong>. Start the desktop app and create your admin password. No vendor signup is needed.</p></div>
+      <div class="ps-step-card" id="vendor-payment"><h3>2. Add your shop and UPI</h3><p>In <strong>Settings</strong>, enter your shop name, UPI ID, payee name and prices per page. Payments go directly to your UPI account. Keep <strong>Test mode</strong> on for the first practice order and press <strong>Save settings</strong>.</p></div>
+      <div class="ps-step-card" id="vendor-printers"><h3>3. Assign your printers</h3><p>Install each printer in Windows first. In Settings, choose your <strong>Black &amp; white printer</strong>, <strong>Colour printer</strong> and optional <strong>Duplex printer</strong>. You can select the same printer for all three. Leave duplex unassigned to use the B&amp;W / colour printer for both sides. Enable duplex colour support only if that printer supports it. Set paper size, tray and scaling, then save.</p></div>
+      <div class="ps-step-card" id="vendor-qr"><h3>4. Get your online QR</h3><p>Keep the app running and connect the PC to the internet. In Settings, enable <strong>Accept online orders</strong>, leave <strong>Pause online orders</strong> off and save. Wait for a connected status, then choose <strong>Print online QR poster</strong>. Use this QR for customers on mobile data or any Wi-Fi. The separate Wi-Fi poster works only on the shop network.</p></div>
+      <div class="ps-step-card" id="vendor-test"><h3>5. Test an order, then open</h3><p>With <strong>Test mode</strong> still on, scan your online QR with your phone and upload a sample PDF or photo. Choose copies and sides, check the price and press <strong>Continue to payment</strong>. For this practice order only, use <strong>Mark paid (cash)</strong> in the shop dashboard, then <strong>Approve &amp; print</strong>. The phone should show <strong>Ready to collect</strong> and a test-mode notice; no money or paper is needed. Next, turn Test mode off, save and use the printer test buttons to check actual output, including the two-page duplex test. Check that the payment screen shows your UPI recipient before displaying the online poster for customers.</p></div>
+    </div>
+    <p class="ps-note"><svg class="icon-svg" width="24" height="24" aria-hidden="true"><use href="/assets/icons/sprite.svg#info-circle"></use></svg> <span><strong>For every real order:</strong> check your UPI app before approving. “I have paid” is a customer claim, not payment confirmation. Keep the app and internet running; pause online orders when you cannot accept new work.</span></p>
+    <p class="ct-help">Online files pass through ToolShoppy and expire 6 hours after upload. An offline shop PC deletes expired files when it next starts. <a href="/privacy/">Read the privacy policy</a>. Need more detail? <a href="#guide">See the full setup guide and troubleshooting</a>.</p>
   </section>
 
   <section class="content-section" id="guide">
@@ -248,7 +252,7 @@
           <li>Print the separate <strong>online QR poster</strong>. Customers can use mobile data or any Wi-Fi. Use <strong>Get a new link</strong> if the QR is abused; the old QR stops accepting new orders.</li>
           <li>For local Wi-Fi orders, connect the computer to the shop Wi-Fi.</li>
           <li>Open the <strong>QR code</strong> tab, print the poster and put it on the counter with the Wi-Fi name and password.</li>
-          <li>Test the whole journey with your own phone: scan, upload, pay ₹1 or more to your own UPI ID, then approve.</li>
+          <li>Complete the <a href="#vendor-test">practice order and physical printer checks</a> before serving customers. For real orders, verify that payment arrived in your UPI app before approving.</li>
           <li>Try each UPI app your customers use. Some apps limit payment links to personal UPI IDs; the QR code on the payment screen is the fallback.</li>
         </ol>
       </div>
@@ -291,7 +295,7 @@
       <div class="ps-step-card" id="help">
         <h3>If something goes wrong</h3>
         <ol class="ps-steps">
-          <li><strong>Customers cannot open the page:</strong> check they are on the shop Wi-Fi, the black window is open, and the firewall allows Private networks. Some routers block devices from seeing each other (“AP isolation”).</li>
+          <li><strong>Wi-Fi QR will not open:</strong> check the phone is on the shop Wi-Fi, the black window is open, and the firewall allows Private networks. Some routers block devices from seeing each other (“AP isolation”). For the online QR, check the PC internet connection and that online orders are enabled and not paused.</li>
           <li><strong>The QR opens the wrong address:</strong> in Settings choose the network address of your shop Wi-Fi and reprint the poster.</li>
           <li><strong>Shows “Printed” but nothing came out:</strong> the app hands the job to Windows. Check the printer queue, paper and power.</li>
           <li><strong>Relay unavailable:</strong> check the PC internet connection. Wi-Fi orders still work. Online uploads are blocked while the shop is offline or paused.</li>
@@ -307,7 +311,7 @@
     <h2>For customers</h2>
     <div class="ps-step-card">
       <ol class="ps-steps">
-        <li>Join the shop Wi-Fi and scan the QR code on the counter.</li>
+        <li>Scan the shop’s online QR using mobile data or any Wi-Fi. For its Wi-Fi QR, join the shop network first.</li>
         <li>Add your files, choose colour, sides and copies, and check the price.</li>
         <li>Pay by UPI, return to the page and press <strong>I have paid</strong>.</li>
         <li>Wait for <strong>Ready to collect</strong> and show your order code.</li>
