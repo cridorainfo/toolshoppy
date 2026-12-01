@@ -3,6 +3,26 @@
   "directoryListing": false,
   "redirects": [
     {
+      "source": "/tools/misc/url-shortener",
+      "destination": "/tools/misc/",
+      "type": 301
+    },
+    {
+      "source": "/tools/misc/url-shortener/",
+      "destination": "/tools/misc/",
+      "type": 301
+    },
+    {
+      "source": "/tools/misc/yt-thumbnail",
+      "destination": "/tools/misc/",
+      "type": 301
+    },
+    {
+      "source": "/tools/misc/yt-thumbnail/",
+      "destination": "/tools/misc/",
+      "type": 301
+    },
+    {
       "source": "/free-online-pdf-editor",
       "destination": "/tools/pdf/editor/",
       "type": 301
@@ -610,26 +630,6 @@
     {
       "source": "/uae-gold-rate/",
       "destination": "/tools/rates/gold-rate/dubai/",
-      "type": 301
-    },
-    {
-      "source": "/tools/misc/url-shortener",
-      "destination": "/tools/misc/",
-      "type": 301
-    },
-    {
-      "source": "/tools/misc/url-shortener/",
-      "destination": "/tools/misc/",
-      "type": 301
-    },
-    {
-      "source": "/tools/misc/yt-thumbnail",
-      "destination": "/tools/misc/",
-      "type": 301
-    },
-    {
-      "source": "/tools/misc/yt-thumbnail/",
-      "destination": "/tools/misc/",
       "type": 301
     }
   ],
